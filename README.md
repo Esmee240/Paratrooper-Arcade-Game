@@ -6,8 +6,8 @@
 ## Hoofdissues
 - [D) Klantvraag en ontwerp](https://github.com/Esmee240/Paratrooper-Arcade-Game/issues/11)
 - [E) Bouw en eerste tests](https://github.com/Esmee240/Paratrooper-Arcade-Game/issues/12)
-- [I) Verbetering en hertests](https://github.com/TEAM/REPO/issues/NUMMER-I)
-- [M) Uitleg en samenwerking](https://github.com/TEAM/REPO/issues/NUMMER-M)
+- [I) Verbetering en hertests](https://github.com/Esmee240/Paratrooper-Arcade-Game/issues/13)
+- [M) Uitleg en samenwerking](https://github.com/Esmee240/Paratrooper-Arcade-Game/issues/14)
 
 ## Zo gebruik je het
 1. [Waar begin je?]
