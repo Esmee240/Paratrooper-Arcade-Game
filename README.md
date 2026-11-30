@@ -4,8 +4,8 @@
 [Dat onze game zorgt dat mensen langer op de Poki website blijven.]
 
 ## Hoofdissues
-- [D) Klantvraag en ontwerp](https://github.com/TEAM/REPO/issues/NUMMER-D)
-- [E) Bouw en eerste tests](https://github.com/TEAM/REPO/issues/NUMMER-E)
+- [D) Klantvraag en ontwerp](https://github.com/Esmee240/Paratrooper-Arcade-Game/issues/11)
+- [E) Bouw en eerste tests](https://github.com/Esmee240/Paratrooper-Arcade-Game/issues/12)
 - [I) Verbetering en hertests](https://github.com/TEAM/REPO/issues/NUMMER-I)
 - [M) Uitleg en samenwerking](https://github.com/TEAM/REPO/issues/NUMMER-M)
 
