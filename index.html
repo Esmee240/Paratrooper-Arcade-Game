@@ -13,80 +13,73 @@
     }
 
     body {
-      background-color: #050508;
-      color: #55ffff;
+      background-color: #09090d;
+      color: #ffffff;
       font-family: 'Courier New', Courier, monospace;
-      font-weight: bold;
       display: flex;
-      flex-direction: column;
-      align-items: center;
       justify-content: center;
+      align-items: center;
       min-height: 100vh;
-      overflow: hidden;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 10px;
     }
 
     #main-stage {
       display: flex;
       flex-direction: row;
+      flex-wrap: nowrap;
       align-items: stretch;
-      justify-content: center;
       gap: 14px;
-      width: 100%;
-      max-width: 1280px;
-      padding: 0 12px;
+      max-width: 100vw;
+      max-height: 98vh;
     }
 
-    #arcade-cabinet {
+    #game-wrapper {
       position: relative;
-      flex: 1 1 auto;
-      min-width: 0;
-      max-width: 900px;
+      width: 800px;
+      max-width: 96vw;
+      min-width: 320px;
       aspect-ratio: 4 / 3;
-      background: #03030c;
-      border: 4px solid #333355;
-      border-radius: 10px;
-      box-shadow: 0 0 35px rgba(85, 255, 255, 0.25), inset 0 0 25px rgba(0, 0, 0, 0.9);
-      overflow: hidden;
+      border: 4px solid #55ffff;
+      box-shadow: 0 0 25px rgba(85, 255, 255, 0.35), inset 0 0 20px rgba(0, 0, 0, 0.8);
+      background-color: #000000;
+      flex-shrink: 1;
+    }
+
+    #main-stage.admin-unlocked #game-wrapper {
+      max-width: calc(100vw - 320px);
     }
 
     canvas {
       display: block;
       width: 100%;
       height: 100%;
-      cursor: crosshair;
       image-rendering: pixelated;
-    }
-
-    .crt-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        rgba(18, 16, 16, 0) 50%,
-        rgba(0, 0, 0, 0.22) 50%
-      );
-      background-size: 100% 4px;
-      pointer-events: none;
-      z-index: 10;
+      cursor: crosshair;
     }
 
     #hud {
       position: absolute;
-      top: 12px;
-      left: 16px;
-      right: 16px;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 10px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: clamp(13px, 1.8vw, 18px);
+      font-size: 16px;
+      font-weight: bold;
       letter-spacing: 1px;
-      z-index: 5;
+      text-shadow: 2px 2px 0 #000000;
       pointer-events: none;
-      text-shadow: 2px 2px 0 #000;
+      z-index: 5;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0));
     }
 
     .hud-group {
       display: flex;
-      gap: 18px;
+      gap: 14px;
       align-items: center;
     }
 
@@ -94,18 +87,19 @@
     .score-val.negative { color: #ff5555; }
     .hi-val { color: #ff55ff; }
     .wave-val { color: #55ff55; }
+    .combo-val { color: #ffaa00; }
+    .combo-val.fever { color: #ff55ff; text-shadow: 0 0 8px #ffff55; }
 
     #sound-btn,
     #pause-btn {
       pointer-events: auto;
-      background: #111122;
+      background: #000000;
       color: #55ffff;
       border: 2px solid #55ffff;
-      border-radius: 6px;
-      font-family: inherit;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 13px;
       font-weight: bold;
-      font-size: clamp(11px, 1.4vw, 14px);
-      padding: 6px 12px;
+      padding: 3px 9px;
       cursor: pointer;
     }
 
@@ -118,39 +112,39 @@
     #pause-btn.paused {
       background: #ffff55;
       color: #000000;
-      border-color: #ffffff;
+      border-color: #ffff55;
     }
 
     #overlay {
       position: absolute;
       inset: 0;
-      background: rgba(3, 3, 14, 0.88);
+      background: rgba(0, 0, 0, 0.84);
       display: flex;
       flex-direction: column;
-      align-items: center;
       justify-content: center;
+      align-items: center;
       text-align: center;
       padding: 20px;
-      z-index: 8;
+      z-index: 10;
     }
 
     #overlay.hidden {
-      display: none;
+      display: none !important;
     }
 
     h1 {
-      font-size: clamp(28px, 5.5vw, 52px);
+      font-size: 52px;
       color: #ff55ff;
       text-shadow: 4px 4px 0 #55ffff;
-      margin-bottom: 14px;
-      letter-spacing: 4px;
+      letter-spacing: 6px;
+      margin-bottom: 10px;
     }
 
     .subtitle {
-      font-size: clamp(13px, 1.8vw, 17px);
       color: #ffff55;
-      margin-bottom: 20px;
-      line-height: 1.5;
+      font-size: 16px;
+      margin-bottom: 18px;
+      letter-spacing: 2px;
     }
 
     .subtitle.negative {
@@ -158,212 +152,190 @@
     }
 
     .legend {
-      background: rgba(16, 16, 38, 0.95);
-      border: 2px solid #55ffff;
-      border-radius: 8px;
-      padding: 16px 22px;
-      margin-bottom: 22px;
-      font-size: clamp(12px, 1.5vw, 15px);
-      line-height: 1.8;
-      color: #ffffff;
+      border: 2px solid #ff55ff;
+      background: rgba(20, 0, 25, 0.92);
+      padding: 14px 20px;
+      margin-bottom: 20px;
       text-align: left;
+      font-size: 13px;
+      line-height: 1.65;
+      color: #ffffff;
     }
 
-    .legend span.cyan { color: #55ffff; }
-    .legend span.magenta { color: #ff55ff; }
-    .legend span.yellow { color: #ffff55; }
-    .legend span.red { color: #ff5555; }
+    .legend span.cyan { color: #55ffff; font-weight: bold; }
+    .legend span.magenta { color: #ff55ff; font-weight: bold; }
+    .legend span.yellow { color: #ffff55; font-weight: bold; }
+    .legend span.red { color: #ff5555; font-weight: bold; }
 
     #start-btn {
       background: #ff55ff;
       color: #000000;
       border: 3px solid #ffffff;
-      border-radius: 8px;
-      font-family: inherit;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 20px;
       font-weight: bold;
-      font-size: clamp(15px, 2.2vw, 20px);
-      padding: 14px 32px;
+      padding: 12px 30px;
       cursor: pointer;
+      letter-spacing: 2px;
       box-shadow: 4px 4px 0 #55ffff;
+      transition: transform 0.08s;
     }
 
     #start-btn:hover {
       background: #ffff55;
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0 #55ffff;
+      transform: translate(-1px, -1px);
     }
 
     #start-btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 2px 2px 0 #55ffff;
+      transform: translate(1px, 1px);
     }
 
-    #controls-bar {
-      margin-top: 12px;
-      font-size: clamp(11px, 1.4vw, 14px);
-      color: #8888aa;
-      text-align: center;
-      padding: 0 10px;
-    }
-
-    /* Admin Abuse Console naast de game */
+    /* Admin Abuse Zijpaneel (Secret Mode) */
     #admin-panel {
-      flex: 0 0 300px;
-      width: 300px;
-      height: 75vh;
-      max-height: 675px;
-      overflow-y: scroll;
-      scroll-behavior: smooth;
-      scrollbar-width: thin;
-      scrollbar-color: #ff55ff #120624;
-      background: rgba(12, 6, 24, 0.98);
-      border: 4px solid #ff55ff;
-      border-radius: 10px;
-      padding: 0 12px 12px 12px;
-      box-shadow: 0 0 28px rgba(255, 85, 255, 0.45), inset 0 0 18px rgba(0, 0, 0, 0.85);
-      font-size: 11px;
-      color: #ffffff;
-    }
-
-    #admin-panel::-webkit-scrollbar {
-      width: 10px;
-    }
-
-    #admin-panel::-webkit-scrollbar-track {
-      background: #0d051a;
-      border-radius: 6px;
-    }
-
-    #admin-panel::-webkit-scrollbar-thumb {
-      background: #ff55ff;
-      border-radius: 6px;
-      border: 2px solid #55ffff;
-    }
-
-    #admin-panel::-webkit-scrollbar-thumb:hover {
-      background: #ffff55;
-    }
-
-    #admin-panel.hidden {
+      width: 290px;
+      min-width: 280px;
+      max-height: 600px;
+      background: #0c0412;
+      border: 3px solid #ff5555;
+      box-shadow: 0 0 18px rgba(255, 85, 85, 0.35);
       display: none;
+      flex-direction: column;
+      flex-shrink: 0;
     }
 
-    @media (max-width: 720px) {
-      #admin-panel {
-        flex: 0 0 230px;
-        width: 230px;
-      }
+    #admin-panel.unlocked {
+      display: flex;
     }
 
-    .admin-header {
-      position: sticky;
-      top: 0;
-      background: rgba(12, 6, 24, 0.98);
-      z-index: 2;
+    #admin-header {
+      padding: 9px 10px;
+      background: #240714;
+      border-bottom: 2px solid #ff5555;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      color: #ff55ff;
-      border-bottom: 2px solid #ff55ff;
-      padding: 10px 0 8px 0;
-      margin-bottom: 8px;
-      font-size: 11.5px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #ff5555;
+      letter-spacing: 1px;
     }
 
-    .admin-scroll-controls {
+    .scroll-nav {
       display: flex;
       gap: 4px;
-      align-items: center;
     }
 
-    .admin-scroll-btn {
-      background: #1a1233;
-      border: 1px solid #55ffff;
-      color: #55ffff;
-      font-family: inherit;
+    .scroll-arrow {
+      background: #000000;
+      color: #ffff55;
+      border: 1px solid #ffff55;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 11px;
       font-weight: bold;
-      font-size: 10px;
       padding: 2px 6px;
       cursor: pointer;
-      border-radius: 4px;
     }
 
-    .admin-scroll-btn:hover {
+    .scroll-arrow:hover {
+      background: #ffff55;
+      color: #000000;
+    }
+
+    #admin-scroll-body {
+      flex: 1;
+      overflow-y: scroll;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      scrollbar-width: thin;
+      scrollbar-color: #ff5555 #18061a;
+    }
+
+    #admin-scroll-body::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    #admin-scroll-body::-webkit-scrollbar-track {
+      background: #18061a;
+      border-left: 1px solid #441122;
+    }
+
+    #admin-scroll-body::-webkit-scrollbar-thumb {
+      background: #ff5555;
+      border: 1px solid #ffff55;
+    }
+
+    .admin-cat {
+      font-size: 11px;
+      color: #ffff55;
+      border-bottom: 1px dashed #55ffff;
+      padding-bottom: 3px;
+      margin-top: 6px;
+      letter-spacing: 1px;
+    }
+
+    .admin-cat:first-child {
+      margin-top: 0;
+    }
+
+    .adm-btn {
+      background: #180922;
+      color: #55ffff;
+      border: 1px solid #55ffff;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 7px 8px;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.1s, color 0.1s;
+    }
+
+    .adm-btn:hover {
       background: #55ffff;
       color: #000000;
     }
 
-    .admin-btn.active {
+    .adm-btn.active {
       background: #55ff55;
       color: #000000;
       border-color: #ffffff;
     }
 
-    .admin-btn.danger {
+    .adm-btn.danger {
       color: #ff5555;
       border-color: #ff5555;
     }
 
-    .admin-btn.danger:hover {
+    .adm-btn.danger:hover {
       background: #ff5555;
       color: #000000;
     }
 
-    .admin-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .admin-section-title {
-      color: #55ffff;
-      font-size: 10.5px;
-      margin-top: 8px;
-      margin-bottom: 2px;
-      text-align: center;
-      letter-spacing: 1px;
-    }
-
-    .admin-btn {
-      width: 100%;
-      background: #1a1233;
-      color: #ffffff;
-      border: 1.5px solid #55ffff;
-      border-radius: 5px;
-      font-family: inherit;
-      font-weight: bold;
-      font-size: 10.5px;
-      padding: 6px 8px;
-      text-align: left;
-      cursor: pointer;
-    }
-
-    .admin-btn:hover {
-      background: #55ffff;
-      color: #000000;
-    }
-
-    .admin-close {
-      background: #ff5555;
-      border: 1px solid #ffffff;
-      color: #000000;
-      font-family: inherit;
-      font-weight: bold;
-      font-size: 10px;
-      padding: 2px 6px;
-      cursor: pointer;
-      border-radius: 4px;
+    .crt-overlay {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 0px,
+        rgba(255, 255, 255, 0) 2px,
+        rgba(0, 0, 0, 0.22) 3px,
+        rgba(0, 0, 0, 0.22) 4px
+      );
+      pointer-events: none;
+      z-index: 4;
     }
   </style>
 </head>
 <body>
-
   <div id="main-stage">
-    <div id="arcade-cabinet">
+    <div id="game-wrapper">
       <div id="hud">
         <div class="hud-group">
           <div>SCORE: <span id="score" class="score-val">00000</span></div>
           <div>HIGH: <span id="highscore" class="hi-val">00000</span></div>
+          <div>COMBO: <span id="combo" class="combo-val">x1</span></div>
         </div>
         <div class="hud-group">
           <div>GOLF: <span id="wave" class="wave-val">1</span></div>
@@ -382,9 +354,9 @@
         <div class="legend">
           <div><span class="cyan">HELIKOPTER / JET:</span> +25 PT (MEGA: +100 PT)</div>
           <div><span class="yellow">PARACHUTE KAPOT:</span> +15 PT (+10 PT BIJ VAL)</div>
-          <div><span class="magenta">SOLDAAT / SPEEDSTER (SNEL):</span> +25 / +40 PT</div>
-          <div><span class="cyan">HEAVY (2 HP) / GOUDEN VIP:</span> +50 / +75 PT</div>
-          <div><span class="red">ELK SCHOT KOST:</span> -1 PT (SCORE KAN NEGATIEF!)</div>
+          <div><span class="magenta">SOLDAAT / SPEEDSTER:</span> +25 / +40 PT | <span class="cyan">HEAVY / VIP:</span> +50 / +75 PT</div>
+          <div><span class="yellow">COMBO STREAK:</span> RAAK ZONDER TE MISSEN = TOT <span class="magenta">5X MULTIPLIER</span> + FEVER!</div>
+          <div><span class="cyan">POWER-UP KRATTEN:</span> SCHIET ZE KAPOT VOOR <span class="yellow">TRI-SHOT, RAPID OF BOM!</span></div>
           <div><span class="red">GEVAAR:</span> 4 GELAND AAN 1 KANT = AANVAL!</div>
           <div style="margin-top:8px; color:#55ff55;">MUIS = RICHTEN &amp; KLIKKEN | PIJLTJES / A-D + SPATIE</div>
         </div>
@@ -393,139 +365,106 @@
       </div>
     </div>
 
-    <div id="admin-panel" class="hidden">
-      <div class="admin-header">
-        <span>[ADMIN ABUSE]</span>
-        <div class="admin-scroll-controls">
-          <button id="admin-scroll-up" class="admin-scroll-btn" type="button" title="Scroll omhoog">&uarr;</button>
-          <button id="admin-scroll-down" class="admin-scroll-btn" type="button" title="Scroll omlaag">&darr;</button>
-          <button id="admin-close-btn" class="admin-close" type="button">X</button>
+    <aside id="admin-panel">
+      <div id="admin-header">
+        <span>SECRET ADMIN v4.0</span>
+        <div class="scroll-nav">
+          <button id="adm-scroll-up" class="scroll-arrow" type="button" title="Scroll omhoog">↑</button>
+          <button id="adm-scroll-down" class="scroll-arrow" type="button" title="Scroll omlaag">↓</button>
+          <button id="adm-hide-btn" class="scroll-arrow" type="button" title="Verberg Admin Menu">X</button>
         </div>
       </div>
-      <div class="admin-grid">
-        <div class="admin-section-title">-- WAPENS &amp; CHEATS --</div>
-        <button id="adm-rapid" class="admin-btn" type="button">3-WAY SNELVUUR (GRATIS): UIT</button>
-        <button id="adm-laser" class="admin-btn" type="button">MEGA LASERSTRAAL: UIT</button>
-        <button id="adm-bigbullets" class="admin-btn" type="button">REUZENKOGELS: UIT</button>
-        <button id="adm-homing" class="admin-btn" type="button">ZOEKENDE RAKETTEN (HOMING): UIT</button>
-        <button id="adm-ricochet" class="admin-btn" type="button">STUITERKOGELS (RICOCHET): UIT</button>
-        <button id="adm-orbital" class="admin-btn" type="button">ORBITAL SATELLIET-LASER: UIT</button>
-        <button id="adm-autoaim" class="admin-btn" type="button">AUTO-AIM AIMBOT: UIT</button>
-        <button id="adm-shield" class="admin-btn" type="button">ENERGIE-SCHILD KOEPEL: UIT</button>
-        <button id="adm-doublepts" class="admin-btn" type="button">2X DUBBELE PUNTEN: UIT</button>
-        <button id="adm-god" class="admin-btn" type="button">GOD MODE (ONSTERFELIJK): UIT</button>
+      <div id="admin-scroll-body">
+        <div class="admin-cat">WAPENS &amp; CHEATS</div>
+        <button id="adm-god" class="adm-btn" type="button">GOD MODE (ONSTERFELIJK): UIT</button>
+        <button id="adm-rapid" class="adm-btn" type="button">SPREIDSCHOT &amp; RAPID: UIT</button>
+        <button id="adm-autoaim" class="adm-btn" type="button">AUTO-AIM AIMBOT: UIT</button>
+        <button id="adm-bigbullets" class="adm-btn" type="button">REUZEN KOGELS: UIT</button>
+        <button id="adm-laser" class="adm-btn" type="button">MEGA LASERSTRAAL: UIT</button>
+        <button id="adm-homing" class="adm-btn" type="button">ZOEKENDE RAKETTEN: UIT</button>
+        <button id="adm-ricochet" class="adm-btn" type="button">STUITERKOGELS (5X): UIT</button>
+        <button id="adm-shield" class="adm-btn" type="button">ENERGIE-SCHILD KOEPEL: UIT</button>
+        <button id="adm-magnet" class="adm-btn" type="button">BUNKER SUPER-MAGNEET: UIT</button>
+        <button id="adm-nova" class="adm-btn" type="button">360° KOGELSTORM (NOVA)</button>
 
-        <div class="admin-section-title">-- WERELD &amp; TIJD --</div>
-        <button id="adm-slowmo" class="admin-btn" type="button">MATRIX SLOW-MOTION: UIT</button>
-        <button id="adm-fastmo" class="admin-btn" type="button">TURBO HYPER-SNELHEID (2.5X): UIT</button>
-        <button id="adm-freeze" class="admin-btn" type="button">BEVRIES ALLE VIJANDEN: UIT</button>
-        <button id="adm-zerog" class="admin-btn" type="button">NUL-ZWAARTEKRACHT (ZWEVEN): UIT</button>
-        <button id="adm-wind" class="admin-btn" type="button">TORNADO-WINDSTORM: UIT</button>
-        <button id="adm-blackhole" class="admin-btn" type="button">ZWART GAT IN DE LUCHT: UIT</button>
-        <button id="adm-ufo" class="admin-btn" type="button">UFO ONTVOERINGSTRAAL: UIT</button>
-        <button id="adm-magnet" class="admin-btn" type="button">BUNKER SUPER-MAGNEET: UIT</button>
-        <button id="adm-disco" class="admin-btn" type="button">DISCO STROBOSCOOP: UIT</button>
-        <button id="adm-upsidedown" class="admin-btn" type="button">OMGEKEERDE WERELD (180°): UIT</button>
-        <button id="adm-rainbow" class="admin-btn" type="button">GA NAAR REGENBOOG LEVEL</button>
+        <div class="admin-cat">SCORE &amp; PROGRESSIE</div>
+        <button id="adm-points" class="adm-btn" type="button">+5000 SCORE BOOST</button>
+        <button id="adm-double" class="adm-btn" type="button">2X DUBBELE PUNTEN: UIT</button>
+        <button id="adm-wave" class="adm-btn" type="button">VOLGENDE GOLF (+1)</button>
+        <button id="adm-crate" class="adm-btn" type="button">DROP POWER-UP KRAT (?)</button>
+        <button id="adm-troll" class="adm-btn danger" type="button">-1000 SCORE (TROLL)</button>
 
-        <div class="admin-section-title">-- SPAWNS &amp; CHAOS --</div>
-        <button id="adm-score" class="admin-btn" type="button">+5000 SCORE</button>
-        <button id="adm-negscore" class="admin-btn danger" type="button">-1000 SCORE (TROLL)</button>
-        <button id="adm-bulletnova" class="admin-btn" type="button">360° KOGELSTORM (NOVA)</button>
-        <button id="adm-meteors" class="admin-btn" type="button">METEORENREGEN UIT DE RUIMTE</button>
-        <button id="adm-pinball" class="admin-btn" type="button">PINBALL STUITER-CHAOS</button>
-        <button id="adm-lightning" class="admin-btn" type="button">BLIKSEMINSLAG OP VIJANDEN</button>
-        <button id="adm-popchutes" class="admin-btn" type="button">POP ALLE PARACHUTES</button>
-        <button id="adm-clonetroops" class="admin-btn" type="button">KLOON ALLE PARACHUTISTEN (2X)</button>
-        <button id="adm-gianttroops" class="admin-btn" type="button">REUZEN-PARACHUTISTEN (2X): UIT</button>
-        <button id="adm-minitroops" class="admin-btn" type="button">MINI-PARACHUTISTEN (0.5X): UIT</button>
-        <button id="adm-fireworks" class="admin-btn" type="button">FEEST VUURWERK-SHOW</button>
-        <button id="adm-clearground" class="admin-btn" type="button">VEEG GELANDE SOLDATEN WEG</button>
-        <button id="adm-mega" class="admin-btn" type="button">SPAWN 100PT MEGAVLIEGTUIG</button>
-        <button id="adm-megafleet" class="admin-btn" type="button">REGENBOOG MEGAVLOOT (4x 100PT)</button>
-        <button id="adm-viprain" class="admin-btn" type="button">SPAWN GOUDEN VIP-REGEN (10x)</button>
-        <button id="adm-heavyraid" class="admin-btn" type="button">SPAWN HEAVY PANTZER-REGEN (8x)</button>
-        <button id="adm-airraid" class="admin-btn danger" type="button">CHAOS: VLIEGTUIG-INVASIE (8x)</button>
-        <button id="adm-meltdown" class="admin-btn danger" type="button">TOTAL ADMIN MELTDOWN (ALLES!)</button>
-        <button id="adm-randomchaos" class="admin-btn" type="button">WILLEKEURIGE ADMIN CHAOS (???)</button>
-        <button id="adm-nuke" class="admin-btn danger" type="button">NUKE ALLES IN DE LUCHT</button>
+        <div class="admin-cat">VIJANDEN &amp; CHAOS</div>
+        <button id="adm-nuke" class="adm-btn danger" type="button">NUKE ALLES OP SCHERM</button>
+        <button id="adm-orbital" class="adm-btn danger" type="button">ORBITAL SATELLIET-LASER: UIT</button>
+        <button id="adm-ufo" class="adm-btn" type="button">UFO ONTVOERINGSTRAAL: UIT</button>
+        <button id="adm-pinball" class="adm-btn" type="button">PINBALL STUITER-CHAOS</button>
+        <button id="adm-meteor" class="adm-btn danger" type="button">METEORENREGEN (10X)</button>
+        <button id="adm-lightning" class="adm-btn" type="button">BLIKSEMINSLAG OP VIJANDEN</button>
+        <button id="adm-blackhole" class="adm-btn" type="button">ZWART GAT IN DE LUCHT: UIT</button>
+        <button id="adm-popchutes" class="adm-btn" type="button">POP ALLE PARACHUTES</button>
+        <button id="adm-giant" class="adm-btn" type="button">REUZEN-PARACHUTISTEN (2X): UIT</button>
+        <button id="adm-mini" class="adm-btn" type="button">MINI-PARACHUTISTEN (0.5X): UIT</button>
+        <button id="adm-clone" class="adm-btn" type="button">KLOON ALLE PARACHUTISTEN</button>
+        <button id="adm-clearground" class="adm-btn" type="button">VEEG GELANDE SOLDATEN WEG</button>
+
+        <div class="admin-cat">SPAWNERS &amp; WERELD</div>
+        <button id="adm-mega" class="adm-btn" type="button">SPAWN 100PT MEGAVLIEGTUIG</button>
+        <button id="adm-megafleet" class="adm-btn" type="button">REGENBOOG MEGAVLOOT (4X)</button>
+        <button id="adm-airraid" class="adm-btn danger" type="button">SPAWN LUCHTAANVAL (6X)</button>
+        <button id="adm-trooprain" class="adm-btn danger" type="button">PARACHUTISTEN-REGEN (12X)</button>
+        <button id="adm-heavyrain" class="adm-btn danger" type="button">HEAVY PANTSER-REGEN (8X)</button>
+        <button id="adm-slowmo" class="adm-btn" type="button">SLOW-MOTION MATRIX: UIT</button>
+        <button id="adm-fastmo" class="adm-btn" type="button">TURBO HYPER-SNELHEID (2.5X): UIT</button>
+        <button id="adm-freeze" class="adm-btn" type="button">BEVRIES ALLE VIJANDEN: UIT</button>
+        <button id="adm-wind" class="adm-btn" type="button">TORNADO-WINDSTORM: UIT</button>
+        <button id="adm-upside" class="adm-btn" type="button">OMGEKEERDE WERELD (180°): UIT</button>
+        <button id="adm-disco" class="adm-btn" type="button">DISCO STROBOSCOOP: UIT</button>
+        <button id="adm-fireworks" class="adm-btn" type="button">FEEST VUURWERK-SHOW</button>
+        <button id="adm-random" class="adm-btn danger" type="button">WILLEKEURIGE ADMIN CHAOS (???)</button>
+        <button id="adm-meltdown" class="adm-btn danger" type="button">TOTAL ADMIN MELTDOWN (ALLES!)</button>
       </div>
-    </div>
-  </div>
-
-  <div id="controls-bar">
-    BESTURING: BEWEEG MUIS OM TE RICHTEN &amp; KLIK OM TE SCHIETEN &bull; OF GEBRUIK [ &larr; / A ] [ &rarr; / D ] EN [ SPATIE ] &bull; [ P ] = PAUZE
+    </aside>
   </div>
 
   <script>
     (function () {
-      'use strict';
-
       const canvas = document.getElementById('gameCanvas');
       const ctx = canvas.getContext('2d');
 
       const scoreEl = document.getElementById('score');
       const highScoreEl = document.getElementById('highscore');
+      const comboEl = document.getElementById('combo');
       const waveEl = document.getElementById('wave');
       const overlay = document.getElementById('overlay');
       const overlayTitle = document.getElementById('overlay-title');
       const overlaySubtitle = document.getElementById('overlay-subtitle');
       const startBtn = document.getElementById('start-btn');
-      const pauseBtn = document.getElementById('pause-btn');
       const soundBtn = document.getElementById('sound-btn');
+      const pauseBtn = document.getElementById('pause-btn');
 
-      // Admin panel elementen
-      const adminPanel = document.getElementById('admin-panel');
-      const adminCloseBtn = document.getElementById('admin-close-btn');
-      const adminScrollUpBtn = document.getElementById('admin-scroll-up');
-      const adminScrollDownBtn = document.getElementById('admin-scroll-down');
-      const admScoreBtn = document.getElementById('adm-score');
-      const admRainbowBtn = document.getElementById('adm-rainbow');
-      const admMegaBtn = document.getElementById('adm-mega');
-      const admRapidBtn = document.getElementById('adm-rapid');
-      const admLaserBtn = document.getElementById('adm-laser');
-      const admBigBulletsBtn = document.getElementById('adm-bigbullets');
-      const admHomingBtn = document.getElementById('adm-homing');
-      const admRicochetBtn = document.getElementById('adm-ricochet');
-      const admOrbitalBtn = document.getElementById('adm-orbital');
-      const admAutoAimBtn = document.getElementById('adm-autoaim');
-      const admShieldBtn = document.getElementById('adm-shield');
-      const admDoublePtsBtn = document.getElementById('adm-doublepts');
-      const admGodBtn = document.getElementById('adm-god');
-      const admSlowMoBtn = document.getElementById('adm-slowmo');
-      const admFastMoBtn = document.getElementById('adm-fastmo');
-      const admFreezeBtn = document.getElementById('adm-freeze');
-      const admZeroGBtn = document.getElementById('adm-zerog');
-      const admWindBtn = document.getElementById('adm-wind');
-      const admBlackHoleBtn = document.getElementById('adm-blackhole');
-      const admUfoBtn = document.getElementById('adm-ufo');
-      const admMagnetBtn = document.getElementById('adm-magnet');
-      const admDiscoBtn = document.getElementById('adm-disco');
-      const admUpsideDownBtn = document.getElementById('adm-upsidedown');
-      const admNegScoreBtn = document.getElementById('adm-negscore');
-      const admBulletNovaBtn = document.getElementById('adm-bulletnova');
-      const admMeteorsBtn = document.getElementById('adm-meteors');
-      const admPinballBtn = document.getElementById('adm-pinball');
-      const admLightningBtn = document.getElementById('adm-lightning');
-      const admPopChutesBtn = document.getElementById('adm-popchutes');
-      const admCloneTroopsBtn = document.getElementById('adm-clonetroops');
-      const admGiantTroopsBtn = document.getElementById('adm-gianttroops');
-      const admMiniTroopsBtn = document.getElementById('adm-minitroops');
-      const admFireworksBtn = document.getElementById('adm-fireworks');
-      const admClearGroundBtn = document.getElementById('adm-clearground');
-      const admMegaFleetBtn = document.getElementById('adm-megafleet');
-      const admVipRainBtn = document.getElementById('adm-viprain');
-      const admHeavyRaidBtn = document.getElementById('adm-heavyraid');
-      const admAirRaidBtn = document.getElementById('adm-airraid');
-      const admMeltdownBtn = document.getElementById('adm-meltdown');
-      const admRandomChaosBtn = document.getElementById('adm-randomchaos');
-      const admNukeBtn = document.getElementById('adm-nuke');
+      const W = canvas.width;
+      const H = canvas.height;
+      const GROUND_Y = 550;
+      const TURRET_X = W / 2;
+      const TURRET_Y = GROUND_Y - 22;
 
-      // ==========================================
-      // 1. AUDIO SYNTHESIZER (WEB AUDIO API)
-      // ==========================================
+      // Retro kleurenpaletten per golf
+      const WAVE_THEMES = [
+        { sky: '#000000', ground: '#55ffff', bunker: '#ff55ff', turret: '#ffffff', heli: '#55ffff', jet: '#ff55ff', stars: '#ffffff' },
+        { sky: '#050014', ground: '#55ff55', bunker: '#ffff55', turret: '#ffffff', heli: '#55ff55', jet: '#ff5555', stars: '#55ffff' },
+        { sky: '#12000a', ground: '#ff55ff', bunker: '#55ffff', turret: '#ffff55', heli: '#ffff55', jet: '#55ffff', stars: '#ff55ff' },
+        { sky: '#001014', ground: '#ffff55', bunker: '#55ff55', turret: '#55ffff', heli: '#ff55ff', jet: '#55ff55', stars: '#ffff55' }
+      ];
+
+      function getCurrentTheme() {
+        return WAVE_THEMES[(wave - 1) % WAVE_THEMES.length];
+      }
+
+      // Geluid (Web Audio API)
       let audioCtx = null;
       let soundEnabled = true;
+      let isPaused = false;
 
       function initAudio() {
         try {
@@ -538,8 +477,8 @@
           if (audioCtx && audioCtx.state === 'suspended') {
             audioCtx.resume();
           }
-        } catch (err) {
-          // Negeer als audio niet ondersteund wordt
+        } catch (e) {
+          // Negeer audiofouten
         }
       }
 
@@ -554,33 +493,33 @@
 
           if (type === 'shoot') {
             osc.type = 'square';
-            osc.frequency.setValueAtTime(880, now);
-            osc.frequency.exponentialRampToValueAtTime(180, now + 0.09);
-            gain.gain.setValueAtTime(0.12, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+            osc.frequency.setValueAtTime(760, now);
+            osc.frequency.exponentialRampToValueAtTime(190, now + 0.08);
+            gain.gain.setValueAtTime(0.11, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
             osc.start(now);
-            osc.stop(now + 0.09);
+            osc.stop(now + 0.08);
           } else if (type === 'explosion') {
             osc.type = 'sawtooth';
-            osc.frequency.setValueAtTime(160, now);
-            osc.frequency.exponentialRampToValueAtTime(30, now + 0.35);
-            gain.gain.setValueAtTime(0.25, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+            osc.frequency.setValueAtTime(150, now);
+            osc.frequency.exponentialRampToValueAtTime(32, now + 0.25);
+            gain.gain.setValueAtTime(0.2, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
             osc.start(now);
-            osc.stop(now + 0.35);
+            osc.stop(now + 0.25);
           } else if (type === 'chute') {
             osc.type = 'triangle';
             osc.frequency.setValueAtTime(520, now);
-            osc.frequency.exponentialRampToValueAtTime(220, now + 0.14);
-            gain.gain.setValueAtTime(0.15, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+            osc.frequency.exponentialRampToValueAtTime(240, now + 0.1);
+            gain.gain.setValueAtTime(0.14, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
             osc.start(now);
-            osc.stop(now + 0.14);
+            osc.stop(now + 0.1);
           } else if (type === 'land') {
             osc.type = 'square';
-            osc.frequency.setValueAtTime(140, now);
-            osc.frequency.setValueAtTime(110, now + 0.06);
-            gain.gain.setValueAtTime(0.12, now);
+            osc.frequency.setValueAtTime(180, now);
+            osc.frequency.setValueAtTime(120, now + 0.06);
+            gain.gain.setValueAtTime(0.14, now);
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
             osc.start(now);
             osc.stop(now + 0.12);
@@ -592,81 +531,45 @@
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
             osc.start(now);
             osc.stop(now + 0.18);
+          } else if (type === 'powerup') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(440, now);
+            osc.frequency.setValueAtTime(660, now + 0.06);
+            osc.frequency.setValueAtTime(880, now + 0.12);
+            gain.gain.setValueAtTime(0.2, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+            osc.start(now);
+            osc.stop(now + 0.24);
           } else if (type === 'gameover') {
             osc.type = 'sawtooth';
-            osc.frequency.setValueAtTime(300, now);
-            osc.frequency.linearRampToValueAtTime(220, now + 0.25);
-            osc.frequency.linearRampToValueAtTime(150, now + 0.5);
-            osc.frequency.linearRampToValueAtTime(65, now + 1.0);
-            gain.gain.setValueAtTime(0.28, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 1.0);
+            osc.frequency.setValueAtTime(320, now);
+            osc.frequency.linearRampToValueAtTime(55, now + 0.85);
+            gain.gain.setValueAtTime(0.24, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
             osc.start(now);
-            osc.stop(now + 1.0);
+            osc.stop(now + 0.85);
           }
-        } catch (err) {
-          // Negeer audio fouten
+        } catch (e) {
+          // Negeer audiofouten
         }
       }
 
       soundBtn.addEventListener('click', function () {
         soundEnabled = !soundEnabled;
         soundBtn.textContent = soundEnabled ? 'GELUID: AAN' : 'GELUID: UIT';
+        if (soundEnabled) initAudio();
       });
 
-      let isPaused = false;
-
-      function setPaused(paused) {
-        if (gameState !== 'PLAYING' && gameState !== 'ASSAULT') return;
-        isPaused = paused;
+      function togglePause() {
+        if (gameState !== 'PLAYING') return;
+        isPaused = !isPaused;
         pauseBtn.textContent = isPaused ? 'HERVAT' : 'PAUZE';
         pauseBtn.classList.toggle('paused', isPaused);
       }
 
-      pauseBtn.addEventListener('click', function () {
-        setPaused(!isPaused);
-      });
+      pauseBtn.addEventListener('click', togglePause);
 
-      // ==========================================
-      // 2. GAME CONSTANTEN & STATE INITIALISATIE
-      // ==========================================
-      const W = canvas.width;
-      const H = canvas.height;
-      const GROUND_Y = H - 36;
-      const TURRET_X = W / 2;
-      const TURRET_Y = GROUND_Y - 38;
-
-      const WAVE_PALETTES = [
-        { sky: '#03030c', groundLine: '#ff55ff', groundFill: '#221133', bunkerBase: '#55ffff', bunkerInner: '#2277aa', dome: '#ff55ff', heli: '#55ffff', jet: '#ff55ff', chute: '#ff55ff' },
-        { sky: '#030b08', groundLine: '#55ff55', groundFill: '#112a18', bunkerBase: '#ffff55', bunkerInner: '#777722', dome: '#55ff55', heli: '#ffff55', jet: '#55ff55', chute: '#55ff55' },
-        { sky: '#0c0503', groundLine: '#ff8833', groundFill: '#2b140a', bunkerBase: '#55ffff', bunkerInner: '#1f6688', dome: '#ff8833', heli: '#ffaa44', jet: '#ff5555', chute: '#ff8833' },
-        { sky: '#070312', groundLine: '#aa66ff', groundFill: '#1d1036', bunkerBase: '#ff77cc', bunkerInner: '#7a295c', dome: '#aa66ff', heli: '#77ddff', jet: '#ff77cc', chute: '#aa66ff' }
-      ];
-
-      function getCurrentTheme() {
-        if (wave % 5 === 0) {
-          const hue = (frameCount * 4) % 360;
-          return {
-            isRainbow: true,
-            sky: '#060312',
-            groundLine: 'hsl(' + hue + ', 100%, 62%)',
-            groundFill: 'hsl(' + ((hue + 20) % 360) + ', 45%, 14%)',
-            bunkerBase: 'hsl(' + ((hue + 120) % 360) + ', 100%, 62%)',
-            bunkerInner: 'hsl(' + ((hue + 120) % 360) + ', 65%, 30%)',
-            dome: 'hsl(' + ((hue + 240) % 360) + ', 100%, 62%)',
-            heli: 'hsl(' + ((hue + 60) % 360) + ', 100%, 65%)',
-            jet: 'hsl(' + ((hue + 180) % 360) + ', 100%, 65%)',
-            chute: 'hsl(' + ((hue + 300) % 360) + ', 100%, 65%)'
-          };
-        }
-        const pal = WAVE_PALETTES[(wave - 1) % WAVE_PALETTES.length];
-        return Object.assign({ isRainbow: false }, pal);
-      }
-
-      function formatScore(val) {
-        const sign = val < 0 ? '-' : '';
-        return sign + Math.abs(val).toString().padStart(5, '0');
-      }
-
+      // Highscore laden
       let highScore = 0;
       try {
         highScore = parseInt(localStorage.getItem('paratrooper_hi') || '0', 10) || 0;
@@ -675,55 +578,63 @@
       }
       highScoreEl.textContent = formatScore(highScore);
 
+      function formatScore(num) {
+        if (num < 0) {
+          return '-' + String(Math.abs(num)).padStart(4, '0');
+        }
+        return String(num).padStart(5, '0');
+      }
+
+      // Spelstatus & Variabelen
       let gameState = 'MENU';
       let score = 0;
       let wave = 1;
       let frameCount = 0;
+      let rainbowBossSpawnedForWave = 0;
+
+      // Verslavende gameplay: Combo Streak, Power-up Kratten & Screen Shake
+      let comboCount = 0;
+      let comboTimer = 0;
+      const COMBO_MAX_TIME = 150;
+      let powerUpCrates = [];
+      let activePowerUp = { type: null, timer: 0 };
+      let screenShake = 0;
+      let hitFlash = 0;
+      let bestCombo = 0;
 
       // Admin Abuse State
       let adminCheats = {
-        rapidFire: false,
-        laserBeam: false,
-        bigBullets: false,
-        homingBullets: false,
-        ricochetBullets: false,
-        orbitalLaser: false,
-        autoAim: false,
-        shieldDome: false,
-        doublePoints: false,
         godMode: false,
+        rapidFire: false,
+        autoAim: false,
+        bigBullets: false,
+        laserBeam: false,
+        homingMissiles: false,
+        ricochetBullets: false,
+        shieldDome: false,
+        magnetTurret: false,
+        doublePoints: false,
+        orbitalLaser: false,
+        ufoAbduction: false,
+        blackHole: false,
+        giantTroops: false,
+        miniTroops: false,
         slowMo: false,
         fastMo: false,
         freezeEnemies: false,
-        zeroGravity: false,
-        tornadoWind: false,
-        blackHole: false,
-        ufoAbduction: false,
-        bunkerMagnet: false,
-        discoMode: false,
+        windStorm: false,
         upsideDown: false,
-        giantTroops: false,
-        miniTroops: false
+        discoMode: false
       };
-      let secretBuffer = '';
+
       let laserVisualTimer = 0;
-      let orbitalX = 400;
-      let orbitalDir = 1;
-      let ufoX = 400;
-      let lightningBolts = [];
-      let meteors = [];
       let pinballBumperTimer = 0;
+      let orbitalX = 120;
+      let orbitalDir = 1;
+      let ufoX = W / 2;
+      let ufoDir = 1;
 
-      const stars = [];
-      for (let i = 0; i < 65; i++) {
-        stars.push({
-          x: Math.random() * W,
-          y: Math.random() * (GROUND_Y - 60),
-          size: Math.random() < 0.7 ? 1 : 2,
-          blink: Math.random() * Math.PI * 2
-        });
-      }
-
+      // Spelentiteiten
       let turret = {
         angle: -Math.PI / 2,
         cooldown: 0,
@@ -737,533 +648,69 @@
       let landedRight = [];
       let particles = [];
       let floatingTexts = [];
-      let assaultSquad = null;
-      let rainbowBossSpawnedForWave = 0;
 
-      // ==========================================
-      // 3. ADMIN ABUSE LOGICA
-      // ==========================================
-      function announceAdmin(text, color) {
-        floatingTexts.push({
-          x: W / 2,
-          y: 110,
-          text: text,
-          color: color || '#ff55ff',
-          life: 75,
-          vy: -0.35
+      // Sterrenhemel
+      const stars = [];
+      for (let i = 0; i < 65; i++) {
+        stars.push({
+          x: Math.random() * W,
+          y: Math.random() * (GROUND_Y - 60),
+          size: Math.random() < 0.3 ? 2 : 1,
+          blink: Math.random() * 60
         });
       }
 
-      function toggleAdminPanel() {
-        adminPanel.classList.toggle('hidden');
-        if (!adminPanel.classList.contains('hidden')) {
-          announceAdmin('ADMIN MODE GEACTIVEERD!', '#ff55ff');
-        }
-      }
-
-      adminCloseBtn.addEventListener('click', function () {
-        adminPanel.classList.add('hidden');
-      });
-
-      adminScrollUpBtn.addEventListener('click', function () {
-        adminPanel.scrollBy({ top: -180, behavior: 'smooth' });
-      });
-
-      adminScrollDownBtn.addEventListener('click', function () {
-        adminPanel.scrollBy({ top: 180, behavior: 'smooth' });
-      });
-
-      adminPanel.addEventListener('wheel', function (e) {
-        e.stopPropagation();
-      }, { passive: true });
-
-      admScoreBtn.addEventListener('click', function () {
-        addScore(5000, TURRET_X, TURRET_Y - 40, '#55ff55');
-        playSound('chute');
-      });
-
-      admRainbowBtn.addEventListener('click', function () {
-        const nextRainbowWave = Math.ceil((wave + 0.1) / 5) * 5;
-        const neededScore = (nextRainbowWave - 1) * 350 - score;
-        addScore(Math.max(350, neededScore), TURRET_X, TURRET_Y - 40, '#ff55ff');
-        playSound('chute');
-      });
-
-      admMegaBtn.addEventListener('click', function () {
-        spawnMegaAircraft();
-        announceAdmin('100PT MEGAVLIEGTUIG GESPAWND!', '#ffff55');
-        playSound('chute');
-      });
-
-      admMegaFleetBtn.addEventListener('click', function () {
-        for (let i = 0; i < 4; i++) {
-          setTimeout(function () {
-            spawnMegaAircraft();
-          }, i * 350);
-        }
-        announceAdmin('REGENBOOG MEGAVLOOT (4x)!', '#ff55ff');
-        playSound('chute');
-      });
-
-      admVipRainBtn.addEventListener('click', function () {
-        for (let i = 0; i < 10; i++) {
-          const rx = 50 + Math.random() * (W - 100);
-          const ry = 35 + Math.random() * 90;
-          spawnParatrooper(rx, ry, true);
-        }
-        announceAdmin('GOUDEN VIP-REGEN!', '#ffff55');
-        playSound('chute');
-      });
-
-      admAirRaidBtn.addEventListener('click', function () {
-        for (let i = 0; i < 8; i++) {
-          spawnAircraft();
-        }
-        announceAdmin('VLIEGTUIG-INVASIE!', '#ff5555');
-        playSound('explosion');
-      });
-
-      admRapidBtn.addEventListener('click', function () {
-        adminCheats.rapidFire = !adminCheats.rapidFire;
-        admRapidBtn.textContent = '3-WAY SNELVUUR (GRATIS): ' + (adminCheats.rapidFire ? 'AAN' : 'UIT');
-        admRapidBtn.classList.toggle('active', adminCheats.rapidFire);
-      });
-
-      admLaserBtn.addEventListener('click', function () {
-        adminCheats.laserBeam = !adminCheats.laserBeam;
-        admLaserBtn.textContent = 'MEGA LASERSTRAAL: ' + (adminCheats.laserBeam ? 'AAN' : 'UIT');
-        admLaserBtn.classList.toggle('active', adminCheats.laserBeam);
-        if (adminCheats.laserBeam) announceAdmin('MEGA LASER GEACTIVEERD!', '#55ffff');
-      });
-
-      admBigBulletsBtn.addEventListener('click', function () {
-        adminCheats.bigBullets = !adminCheats.bigBullets;
-        admBigBulletsBtn.textContent = 'REUZENKOGELS: ' + (adminCheats.bigBullets ? 'AAN' : 'UIT');
-        admBigBulletsBtn.classList.toggle('active', adminCheats.bigBullets);
-      });
-
-      admHomingBtn.addEventListener('click', function () {
-        adminCheats.homingBullets = !adminCheats.homingBullets;
-        admHomingBtn.textContent = 'ZOEKENDE RAKETTEN (HOMING): ' + (adminCheats.homingBullets ? 'AAN' : 'UIT');
-        admHomingBtn.classList.toggle('active', adminCheats.homingBullets);
-        if (adminCheats.homingBullets) announceAdmin('ZOEKENDE RAKETTEN ACTIEF!', '#ff8833');
-      });
-
-      admRicochetBtn.addEventListener('click', function () {
-        adminCheats.ricochetBullets = !adminCheats.ricochetBullets;
-        admRicochetBtn.textContent = 'STUITERKOGELS (RICOCHET): ' + (adminCheats.ricochetBullets ? 'AAN' : 'UIT');
-        admRicochetBtn.classList.toggle('active', adminCheats.ricochetBullets);
-        if (adminCheats.ricochetBullets) announceAdmin('STUITERKOGELS AAN!', '#ffff55');
-      });
-
-      admOrbitalBtn.addEventListener('click', function () {
-        adminCheats.orbitalLaser = !adminCheats.orbitalLaser;
-        admOrbitalBtn.textContent = 'ORBITAL SATELLIET-LASER: ' + (adminCheats.orbitalLaser ? 'AAN' : 'UIT');
-        admOrbitalBtn.classList.toggle('active', adminCheats.orbitalLaser);
-        if (adminCheats.orbitalLaser) announceAdmin('ORBITAL SATELLIET ONLINE!', '#ff5555');
-      });
-
-      admAutoAimBtn.addEventListener('click', function () {
-        adminCheats.autoAim = !adminCheats.autoAim;
-        admAutoAimBtn.textContent = 'AUTO-AIM AIMBOT: ' + (adminCheats.autoAim ? 'AAN' : 'UIT');
-        admAutoAimBtn.classList.toggle('active', adminCheats.autoAim);
-        if (adminCheats.autoAim) announceAdmin('AIMBOT INGESCHAKELD!', '#55ff55');
-      });
-
-      admShieldBtn.addEventListener('click', function () {
-        adminCheats.shieldDome = !adminCheats.shieldDome;
-        admShieldBtn.textContent = 'ENERGIE-SCHILD KOEPEL: ' + (adminCheats.shieldDome ? 'AAN' : 'UIT');
-        admShieldBtn.classList.toggle('active', adminCheats.shieldDome);
-        if (adminCheats.shieldDome) announceAdmin('ENERGIE-SCHILD GEACTIVEERD!', '#55ffff');
-      });
-
-      admDoublePtsBtn.addEventListener('click', function () {
-        adminCheats.doublePoints = !adminCheats.doublePoints;
-        admDoublePtsBtn.textContent = '2X DUBBELE PUNTEN: ' + (adminCheats.doublePoints ? 'AAN' : 'UIT');
-        admDoublePtsBtn.classList.toggle('active', adminCheats.doublePoints);
-        if (adminCheats.doublePoints) announceAdmin('2X PUNTEN ACTIEF!', '#ffff55');
-      });
-
-      admGodBtn.addEventListener('click', function () {
-        adminCheats.godMode = !adminCheats.godMode;
-        admGodBtn.textContent = 'GOD MODE (ONSTERFELIJK): ' + (adminCheats.godMode ? 'AAN' : 'UIT');
-        admGodBtn.classList.toggle('active', adminCheats.godMode);
-        if (adminCheats.godMode) {
-          landedLeft = [];
-          landedRight = [];
-          announceAdmin('GOD MODE AAN!', '#55ff55');
-        }
-      });
-
-      admSlowMoBtn.addEventListener('click', function () {
-        adminCheats.slowMo = !adminCheats.slowMo;
-        if (adminCheats.slowMo) {
-          adminCheats.fastMo = false;
-          admFastMoBtn.textContent = 'TURBO HYPER-SNELHEID (2.5X): UIT';
-          admFastMoBtn.classList.remove('active');
-        }
-        admSlowMoBtn.textContent = 'MATRIX SLOW-MOTION: ' + (adminCheats.slowMo ? 'AAN' : 'UIT');
-        admSlowMoBtn.classList.toggle('active', adminCheats.slowMo);
-        if (adminCheats.slowMo) announceAdmin('SLOW-MOTION AAN!', '#55ffff');
-      });
-
-      admFastMoBtn.addEventListener('click', function () {
-        adminCheats.fastMo = !adminCheats.fastMo;
-        if (adminCheats.fastMo) {
-          adminCheats.slowMo = false;
-          admSlowMoBtn.textContent = 'MATRIX SLOW-MOTION: UIT';
-          admSlowMoBtn.classList.remove('active');
-        }
-        admFastMoBtn.textContent = 'TURBO HYPER-SNELHEID (2.5X): ' + (adminCheats.fastMo ? 'AAN' : 'UIT');
-        admFastMoBtn.classList.toggle('active', adminCheats.fastMo);
-        if (adminCheats.fastMo) announceAdmin('HYPER-SNELHEID 2.5X!', '#ff5555');
-      });
-
-      admFreezeBtn.addEventListener('click', function () {
-        adminCheats.freezeEnemies = !adminCheats.freezeEnemies;
-        admFreezeBtn.textContent = 'BEVRIES ALLE VIJANDEN: ' + (adminCheats.freezeEnemies ? 'AAN' : 'UIT');
-        admFreezeBtn.classList.toggle('active', adminCheats.freezeEnemies);
-        if (adminCheats.freezeEnemies) announceAdmin('VIJANDEN BEVROREN!', '#55ffff');
-      });
-
-      admZeroGBtn.addEventListener('click', function () {
-        adminCheats.zeroGravity = !adminCheats.zeroGravity;
-        admZeroGBtn.textContent = 'NUL-ZWAARTEKRACHT (ZWEVEN): ' + (adminCheats.zeroGravity ? 'AAN' : 'UIT');
-        admZeroGBtn.classList.toggle('active', adminCheats.zeroGravity);
-        if (adminCheats.zeroGravity) announceAdmin('ZWAARTEKRACHT UITGESCHAKELD!', '#ff55ff');
-      });
-
-      admWindBtn.addEventListener('click', function () {
-        adminCheats.tornadoWind = !adminCheats.tornadoWind;
-        admWindBtn.textContent = 'TORNADO-WINDSTORM: ' + (adminCheats.tornadoWind ? 'AAN' : 'UIT');
-        admWindBtn.classList.toggle('active', adminCheats.tornadoWind);
-        if (adminCheats.tornadoWind) announceAdmin('TORNADO-WINDSTORM ACTIEF!', '#55ffff');
-      });
-
-      admBlackHoleBtn.addEventListener('click', function () {
-        adminCheats.blackHole = !adminCheats.blackHole;
-        admBlackHoleBtn.textContent = 'ZWART GAT IN DE LUCHT: ' + (adminCheats.blackHole ? 'AAN' : 'UIT');
-        admBlackHoleBtn.classList.toggle('active', adminCheats.blackHole);
-        if (adminCheats.blackHole) announceAdmin('ZWART GAT GEOPEND!', '#aa66ff');
-      });
-
-      admUfoBtn.addEventListener('click', function () {
-        adminCheats.ufoAbduction = !adminCheats.ufoAbduction;
-        admUfoBtn.textContent = 'UFO ONTVOERINGSTRAAL: ' + (adminCheats.ufoAbduction ? 'AAN' : 'UIT');
-        admUfoBtn.classList.toggle('active', adminCheats.ufoAbduction);
-        if (adminCheats.ufoAbduction) announceAdmin('UFO IN DE LUCHT!', '#55ff55');
-      });
-
-      admMagnetBtn.addEventListener('click', function () {
-        adminCheats.bunkerMagnet = !adminCheats.bunkerMagnet;
-        admMagnetBtn.textContent = 'BUNKER SUPER-MAGNEET: ' + (adminCheats.bunkerMagnet ? 'AAN' : 'UIT');
-        admMagnetBtn.classList.toggle('active', adminCheats.bunkerMagnet);
-        if (adminCheats.bunkerMagnet) announceAdmin('SUPER-MAGNEET AAN!', '#55ffff');
-      });
-
-      admDiscoBtn.addEventListener('click', function () {
-        adminCheats.discoMode = !adminCheats.discoMode;
-        admDiscoBtn.textContent = 'DISCO STROBOSCOOP: ' + (adminCheats.discoMode ? 'AAN' : 'UIT');
-        admDiscoBtn.classList.toggle('active', adminCheats.discoMode);
-        if (adminCheats.discoMode) announceAdmin('DISCO PARTY!', '#ff55ff');
-      });
-
-      admUpsideDownBtn.addEventListener('click', function () {
-        adminCheats.upsideDown = !adminCheats.upsideDown;
-        admUpsideDownBtn.textContent = 'OMGEKEERDE WERELD (180°): ' + (adminCheats.upsideDown ? 'AAN' : 'UIT');
-        admUpsideDownBtn.classList.toggle('active', adminCheats.upsideDown);
-        if (adminCheats.upsideDown) announceAdmin('WERELD OP ZIJN KOP!', '#ff55ff');
-      });
-
-      admGiantTroopsBtn.addEventListener('click', function () {
-        adminCheats.giantTroops = !adminCheats.giantTroops;
-        if (adminCheats.giantTroops) {
-          adminCheats.miniTroops = false;
-          admMiniTroopsBtn.textContent = 'MINI-PARACHUTISTEN (0.5X): UIT';
-          admMiniTroopsBtn.classList.remove('active');
-        }
-        admGiantTroopsBtn.textContent = 'REUZEN-PARACHUTISTEN (2X): ' + (adminCheats.giantTroops ? 'AAN' : 'UIT');
-        admGiantTroopsBtn.classList.toggle('active', adminCheats.giantTroops);
-        if (adminCheats.giantTroops) announceAdmin('REUZEN-PARACHUTISTEN!', '#ffff55');
-      });
-
-      admMiniTroopsBtn.addEventListener('click', function () {
-        adminCheats.miniTroops = !adminCheats.miniTroops;
-        if (adminCheats.miniTroops) {
-          adminCheats.giantTroops = false;
-          admGiantTroopsBtn.textContent = 'REUZEN-PARACHUTISTEN (2X): UIT';
-          admGiantTroopsBtn.classList.remove('active');
-        }
-        admMiniTroopsBtn.textContent = 'MINI-PARACHUTISTEN (0.5X): ' + (adminCheats.miniTroops ? 'AAN' : 'UIT');
-        admMiniTroopsBtn.classList.toggle('active', adminCheats.miniTroops);
-        if (adminCheats.miniTroops) announceAdmin('MINI-PARACHUTISTEN!', '#55ffff');
-      });
-
-      admFireworksBtn.addEventListener('click', function () {
-        const fwColors = ['#ff55ff', '#ffff55', '#55ffff', '#55ff55', '#ff5555', '#ffffff'];
-        for (let i = 0; i < 9; i++) {
-          const fx = 90 + Math.random() * (W - 180);
-          const fy = 60 + Math.random() * 220;
-          createExplosion(fx, fy, fwColors, 36);
-        }
-        playSound('explosion');
-        addScore(250, W / 2, 140, '#ff55ff');
-        announceAdmin('ADMIN VUURWERK-SHOW!', '#ffff55');
-      });
-
-      admClearGroundBtn.addEventListener('click', function () {
-        const count = landedLeft.length + landedRight.length;
-        landedLeft.forEach(function (t) {
-          createExplosion(t.x, t.y - 8, ['#55ff55', '#ffffff'], 12);
-        });
-        landedRight.forEach(function (t) {
-          createExplosion(t.x, t.y - 8, ['#55ff55', '#ffffff'], 12);
-        });
-        landedLeft = [];
-        landedRight = [];
-        if (count > 0) {
-          playSound('chute');
-          announceAdmin(count + ' SOLDATEN WEGGEVAAID!', '#55ff55');
-        }
-      });
-
-      admNegScoreBtn.addEventListener('click', function () {
-        addScore(-1000, TURRET_X, TURRET_Y - 40, '#ff5555');
-        playSound('splat');
-      });
-
-      admLightningBtn.addEventListener('click', function () {
-        let struck = 0;
-        const targets = [];
-        for (let i = 0; i < aircrafts.length && targets.length < 5; i++) {
-          targets.push({ kind: 'air', idx: i, x: aircrafts[i].x, y: aircrafts[i].y });
-        }
-        for (let i = 0; i < paratroopers.length && targets.length < 7; i++) {
-          targets.push({ kind: 'para', idx: i, x: paratroopers[i].x, y: paratroopers[i].y });
-        }
-
-        targets.forEach(function (t) {
-          lightningBolts.push({ targetX: t.x, targetY: t.y, life: 16 });
-          createExplosion(t.x, t.y, ['#ffff55', '#ffffff', '#55ffff'], 24);
-          struck++;
-        });
-
-        for (let i = targets.length - 1; i >= 0; i--) {
-          const t = targets[i];
-          if (t.kind === 'air' && aircrafts[t.idx]) {
-            addScore(aircrafts[t.idx].points || 25, t.x, t.y - 10, '#ffff55');
-            aircrafts.splice(t.idx, 1);
-          } else if (t.kind === 'para' && paratroopers[t.idx]) {
-            addScore(paratroopers[t.idx].points || 25, t.x, t.y - 10, '#ffff55');
-            paratroopers.splice(t.idx, 1);
-          }
-        }
-
-        if (struck > 0) {
-          playSound('explosion');
-          announceAdmin('BLIKSEMINSLAG (' + struck + 'x)!', '#ffff55');
-        }
-      });
-
-      admCloneTroopsBtn.addEventListener('click', function () {
-        const current = paratroopers.slice();
-        if (current.length === 0) return;
-        current.forEach(function (p) {
-          const offsetX = Math.max(24, Math.min(W - 24, p.x + (Math.random() < 0.5 ? -28 : 28)));
-          paratroopers.push({
-            x: offsetX,
-            y: p.y - 10,
-            vy: p.vy,
-            type: p.type,
-            hp: p.hp,
-            maxHp: p.maxHp,
-            points: p.points,
-            hasChute: p.hasChute,
-            fallSpeed: p.fallSpeed,
-            swayOffset: Math.random() * Math.PI * 2
-          });
-        });
-        playSound('chute');
-        announceAdmin('PARACHUTISTEN GEKLOOND!', '#55ff55');
-      });
-
-      admHeavyRaidBtn.addEventListener('click', function () {
-        for (let i = 0; i < 8; i++) {
-          const rx = 50 + Math.random() * (W - 100);
-          const ry = 35 + Math.random() * 90;
-          paratroopers.push({
-            x: rx,
-            y: ry,
-            vy: 1.0,
-            type: 'heavy',
-            hp: 2,
-            maxHp: 2,
-            points: 50,
-            hasChute: true,
-            fallSpeed: 0,
-            swayOffset: Math.random() * Math.PI * 2
-          });
-        }
-        playSound('chute');
-        announceAdmin('HEAVY PANTSER-REGEN!', '#55ffff');
-      });
-
-      admBulletNovaBtn.addEventListener('click', function () {
-        if (!turret.alive) return;
-        const count = 36;
-        for (let i = 0; i < count; i++) {
-          const ang = -Math.PI + (i / (count - 1)) * Math.PI;
-          bullets.push({
-            x: TURRET_X + Math.cos(ang) * 28,
-            y: TURRET_Y + Math.sin(ang) * 28,
-            vx: Math.cos(ang) * 11,
-            vy: Math.sin(ang) * 11,
-            radius: adminCheats.bigBullets ? 14 : 4
-          });
-        }
-        playSound('shoot');
-        announceAdmin('360° KOGELSTORM!', '#ffff55');
-      });
-
-      admPopChutesBtn.addEventListener('click', function () {
-        let popped = 0;
-        for (let i = 0; i < paratroopers.length; i++) {
-          const p = paratroopers[i];
-          if (p.hasChute) {
-            p.hasChute = false;
-            p.fallSpeed = 2.0;
-            createExplosion(p.x, p.y - 16, ['#ffffff', '#55ffff'], 10);
-            popped++;
-          }
-        }
-        if (popped > 0) {
-          playSound('chute');
-          addScore(popped * 15, W / 2, H / 2, '#ffff55');
-          announceAdmin(popped + ' PARACHUTES GEKLAPT!', '#ffff55');
-        }
-      });
-
-      admMeteorsBtn.addEventListener('click', function () {
-        for (let i = 0; i < 14; i++) {
-          meteors.push({
-            x: 80 + Math.random() * (W + 120),
-            y: -30 - Math.random() * 260,
-            vx: -3.5 - Math.random() * 2.5,
-            vy: 6.5 + Math.random() * 3.5,
-            size: 6 + Math.random() * 6
-          });
-        }
-        playSound('explosion');
-        announceAdmin('METEORENREGEN!', '#ff8833');
-      });
-
-      admPinballBtn.addEventListener('click', function () {
-        pinballBumperTimer = 360;
-        for (let i = 0; i < paratroopers.length; i++) {
-          const p = paratroopers[i];
-          const ang = Math.random() * Math.PI * 2;
-          p.pinballVx = Math.cos(ang) * 8.5;
-          p.pinballVy = Math.sin(ang) * 8.5;
-          p.pinballHits = 0;
-        }
-        playSound('chute');
-        announceAdmin('PINBALL STUITER-CHAOS!', '#ff55ff');
-      });
-
-      admMeltdownBtn.addEventListener('click', function () {
-        admBulletNovaBtn.click();
-        admMeteorsBtn.click();
-        admLightningBtn.click();
-        admMegaFleetBtn.click();
-        admVipRainBtn.click();
-        admFireworksBtn.click();
-        admPinballBtn.click();
-        announceAdmin('TOTAL ADMIN MELTDOWN!!', '#ff5555');
-      });
-
-      admRandomChaosBtn.addEventListener('click', function () {
-        const actions = [
-          function () { admBulletNovaBtn.click(); },
-          function () { admMeteorsBtn.click(); },
-          function () { admLightningBtn.click(); },
-          function () { admVipRainBtn.click(); },
-          function () { admPinballBtn.click(); },
-          function () { admMegaFleetBtn.click(); },
-          function () { admPopChutesBtn.click(); },
-          function () { admFireworksBtn.click(); },
-          function () { admCloneTroopsBtn.click(); }
-        ];
-        const first = Math.floor(Math.random() * actions.length);
-        let second = Math.floor(Math.random() * actions.length);
-        if (second === first) second = (first + 1) % actions.length;
-        actions[first]();
-        actions[second]();
-      });
-
-      admNukeBtn.addEventListener('click', function () {
-        let bonus = 0;
-        aircrafts.forEach(function (a) {
-          createExplosion(a.x, a.y, ['#ff5555', '#ffff55', '#ffffff'], 25);
-          bonus += (a.points || 25);
-        });
-        paratroopers.forEach(function (p) {
-          createExplosion(p.x, p.y, ['#ff5555', '#ffff55'], 18);
-          bonus += (p.points || 25);
-        });
-        aircrafts = [];
-        paratroopers = [];
-        landedLeft = [];
-        landedRight = [];
-        playSound('explosion');
-        if (bonus > 0) {
-          addScore(bonus, W / 2, H / 2, '#ff5555');
-        }
-        announceAdmin('ADMIN NUKE!', '#ff5555');
-      });
-
-      // ==========================================
-      // 4. MUIS & TOETSENBORD BESTURING (TOUCH ACTIEF GEBLOKKEERD)
-      // ==========================================
+      // Besturing & Secret Admin Unlock
       const keys = {};
-      let isMouseDown = false;
+      let mouseDown = false;
+      let secretBuffer = '';
 
-      ['touchstart', 'touchmove', 'touchend'].forEach(function (evtName) {
-        window.addEventListener(evtName, function (e) {
-          if (e.cancelable) {
-            e.preventDefault();
-          }
-          e.stopImmediatePropagation();
-        }, { passive: false, capture: true });
+      const mainStage = document.getElementById('main-stage');
+      const adminPanel = document.getElementById('admin-panel');
+
+      function toggleSecretAdmin(forceState) {
+        const shouldShow = (forceState !== undefined) ? forceState : !adminPanel.classList.contains('unlocked');
+        adminPanel.classList.toggle('unlocked', shouldShow);
+        mainStage.classList.toggle('admin-unlocked', shouldShow);
+        if (shouldShow) {
+          initAudio();
+          playSound('powerup');
+          floatingTexts.push({
+            x: W / 2,
+            y: 110,
+            text: 'SECRET ADMIN MODE ONTGRENDELD!',
+            color: '#ff5555',
+            life: 90,
+            vy: -0.5
+          });
+        }
+      }
+
+      document.getElementById('adm-hide-btn').addEventListener('click', function () {
+        toggleSecretAdmin(false);
       });
 
       window.addEventListener('keydown', function (e) {
-        keys[e.code] = true;
-
-        if (e.code === 'KeyP' || e.code === 'Escape') {
-          if (gameState === 'PLAYING' || gameState === 'ASSAULT') {
-            e.preventDefault();
-            setPaused(!isPaused);
+        if (e.key && e.key.length === 1) {
+          secretBuffer = (secretBuffer + e.key.toLowerCase()).slice(-8);
+          if (secretBuffer.endsWith('admin')) {
+            secretBuffer = '';
+            toggleSecretAdmin();
             return;
           }
         }
-
-        // Geheime code 'admin' of F9 opent Admin Abuse Menu
-        if (e.code === 'F9') {
-          e.preventDefault();
-          toggleAdminPanel();
-        } else if (e.key && e.key.length === 1) {
-          secretBuffer = (secretBuffer + e.key.toLowerCase()).slice(-5);
-          if (secretBuffer === 'admin') {
-            secretBuffer = '';
-            toggleAdminPanel();
-          }
+        if (e.code === 'KeyP' || e.code === 'Escape') {
+          togglePause();
+          return;
         }
-
-        if (e.code === 'Space' || e.code === 'ArrowLeft' || e.code === 'ArrowRight') {
+        if ((e.code === 'Space' || e.code === 'Enter') && gameState !== 'PLAYING') {
           e.preventDefault();
+          startGame();
+          return;
         }
+        keys[e.code] = true;
         if (e.code === 'Space' && gameState === 'PLAYING' && !isPaused) {
-          initAudio();
+          e.preventDefault();
           fireBullet();
         }
       });
@@ -1272,59 +719,42 @@
         keys[e.code] = false;
       });
 
-      function aimTurretAtClientCoords(clientX, clientY) {
+      canvas.addEventListener('mousemove', function (e) {
+        if (gameState !== 'PLAYING' || !turret.alive || isPaused) return;
         const rect = canvas.getBoundingClientRect();
-        if (rect.width === 0 || rect.height === 0) return;
-
         const scaleX = W / rect.width;
         const scaleY = H / rect.height;
-        const mx = (clientX - rect.left) * scaleX;
-        const my = (clientY - rect.top) * scaleY;
+        const mx = (e.clientX - rect.left) * scaleX;
+        const my = (e.clientY - rect.top) * scaleY;
 
-        const dx = mx - TURRET_X;
-        const dy = my - TURRET_Y;
-        let angle = Math.atan2(dy, dx);
-
-        const minAngle = -Math.PI + 0.18;
-        const maxAngle = -0.18;
-
-        if (angle > 0) {
-          angle = dx < 0 ? minAngle : maxAngle;
-        } else {
-          angle = Math.max(minAngle, Math.min(maxAngle, angle));
-        }
+        let angle = Math.atan2(my - TURRET_Y, mx - TURRET_X);
+        if (angle > -0.15 && angle < Math.PI / 2) angle = -0.15;
+        if (angle >= Math.PI / 2 || angle < -Math.PI + 0.15) angle = -Math.PI + 0.15;
         turret.angle = angle;
-      }
-
-      canvas.addEventListener('pointermove', function (e) {
-        if (e.pointerType !== 'mouse' || isPaused) return;
-        aimTurretAtClientCoords(e.clientX, e.clientY);
       });
 
-      canvas.addEventListener('pointerdown', function (e) {
-        if (e.pointerType !== 'mouse' || isPaused) return;
-        if (e.button === 0) {
-          initAudio();
-          aimTurretAtClientCoords(e.clientX, e.clientY);
-          isMouseDown = true;
-          if (gameState === 'PLAYING') {
-            fireBullet();
-          }
+      canvas.addEventListener('mousedown', function (e) {
+        if (e.button !== 0) return;
+        initAudio();
+        if (gameState !== 'PLAYING') {
+          startGame();
+          return;
         }
+        if (isPaused) return;
+        mouseDown = true;
+        fireBullet();
       });
 
-      window.addEventListener('pointerup', function (e) {
-        if (e.pointerType !== 'mouse') return;
-        isMouseDown = false;
+      window.addEventListener('mouseup', function () {
+        mouseDown = false;
       });
 
-      window.addEventListener('pointercancel', function () {
-        isMouseDown = false;
+      startBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        startGame();
       });
 
-      // ==========================================
-      // 5. SCORE & SPELMECHANIEK
-      // ==========================================
+      // Score & Combo Helpers
       function updateScoreUI() {
         scoreEl.textContent = formatScore(score);
         if (score < 0) {
@@ -1334,8 +764,50 @@
         }
       }
 
+      function getComboMultiplier() {
+        if (comboCount >= 16) return 5;
+        if (comboCount >= 10) return 4;
+        if (comboCount >= 6) return 3;
+        if (comboCount >= 3) return 2;
+        return 1;
+      }
+
+      function updateComboUI() {
+        const mult = getComboMultiplier();
+        comboEl.textContent = 'x' + mult + (comboCount >= 3 ? ' (' + comboCount + ')' : '');
+        comboEl.classList.toggle('fever', mult >= 4);
+      }
+
+      function registerHitStreak(x, y) {
+        comboCount++;
+        comboTimer = COMBO_MAX_TIME;
+        if (comboCount > bestCombo) bestCombo = comboCount;
+        updateComboUI();
+        if (comboCount === 3 || comboCount === 6 || comboCount === 10 || comboCount === 16) {
+          const mult = getComboMultiplier();
+          floatingTexts.push({
+            x: x || W / 2,
+            y: (y || 140) - 18,
+            text: mult === 5 ? 'MAX FEVER x5!!' : 'COMBO x' + mult + '!',
+            color: mult >= 4 ? '#ff55ff' : '#ffaa00',
+            life: 55,
+            vy: -0.9
+          });
+        }
+      }
+
+      function resetCombo() {
+        if (comboCount > 0) {
+          comboCount = 0;
+          comboTimer = 0;
+          updateComboUI();
+        }
+      }
+
       function addScore(pts, x, y, color) {
-        const finalPts = (pts > 0 && adminCheats.doublePoints) ? pts * 2 : pts;
+        const mult = pts > 0 ? getComboMultiplier() : 1;
+        const adminMult = (pts > 0 && adminCheats.doublePoints) ? 2 : 1;
+        const finalPts = pts * mult * adminMult;
         score += finalPts;
         updateScoreUI();
 
@@ -1369,20 +841,28 @@
         }
 
         if (x !== undefined && y !== undefined) {
+          const label = finalPts > 0
+            ? '+' + finalPts + (mult > 1 ? ' (x' + mult + ')' : '')
+            : String(finalPts);
           floatingTexts.push({
             x: x,
             y: y,
-            text: finalPts > 0 ? '+' + finalPts : String(finalPts),
+            text: label,
             color: color || '#ffff55',
-            life: 45,
-            vy: -0.8
+            life: 48,
+            vy: -0.85
           });
         }
       }
 
-      function createExplosion(x, y, colors, count) {
+      function createExplosion(x, y, colors, count, shakeAmount) {
         const palette = colors || ['#ff5555', '#ffff55', '#ffffff', '#ff55ff'];
         const total = count || 22;
+        if (shakeAmount) {
+          screenShake = Math.max(screenShake, shakeAmount);
+        } else if (total >= 24) {
+          screenShake = Math.max(screenShake, 5);
+        }
         for (let i = 0; i < total; i++) {
           const angle = Math.random() * Math.PI * 2;
           const speed = 1 + Math.random() * 4.5;
@@ -1398,6 +878,54 @@
         }
       }
 
+      function spawnPowerUpCrate() {
+        const types = ['TRISHOT', 'RAPID', 'BOMB', 'CLEAR'];
+        const chosen = types[Math.floor(Math.random() * types.length)];
+        powerUpCrates.push({
+          x: 70 + Math.random() * (W - 140),
+          y: -18,
+          vy: 1.35,
+          type: chosen,
+          sway: Math.random() * Math.PI * 2
+        });
+      }
+
+      function activateCratePowerUp(crate) {
+        playSound('powerup');
+        hitFlash = 6;
+        createExplosion(crate.x, crate.y, ['#55ff55', '#ffff55', '#55ffff', '#ffffff'], 28, 7);
+        registerHitStreak(crate.x, crate.y);
+
+        if (crate.type === 'TRISHOT') {
+          activePowerUp = { type: 'TRISHOT', timer: 420 };
+          floatingTexts.push({ x: crate.x, y: crate.y - 12, text: '3-WAY SPREIDSCHOT!', color: '#55ffff', life: 70, vy: -0.6 });
+        } else if (crate.type === 'RAPID') {
+          activePowerUp = { type: 'RAPID', timer: 420 };
+          floatingTexts.push({ x: crate.x, y: crate.y - 12, text: 'TURBO SNELVUUR!', color: '#ffff55', life: 70, vy: -0.6 });
+        } else if (crate.type === 'BOMB') {
+          let pts = 100;
+          aircrafts.forEach(function (a) {
+            createExplosion(a.x, a.y, ['#ff5555', '#ffff55', '#ffffff'], 22, 9);
+            pts += (a.points || 25);
+          });
+          paratroopers.forEach(function (p) {
+            createExplosion(p.x, p.y, ['#ff5555', '#ffff55'], 16, 9);
+            pts += (p.points || 25);
+          });
+          aircrafts = [];
+          paratroopers = [];
+          playSound('explosion');
+          addScore(pts, W / 2, H / 2, '#ff5555');
+          floatingTexts.push({ x: crate.x, y: crate.y - 12, text: 'SMART BOMB!!', color: '#ff5555', life: 75, vy: -0.6 });
+        } else if (crate.type === 'CLEAR') {
+          const cleared = landedLeft.length + landedRight.length;
+          landedLeft = [];
+          landedRight = [];
+          addScore(150 + cleared * 30, crate.x, crate.y - 12, '#55ff55');
+          floatingTexts.push({ x: crate.x, y: crate.y - 28, text: 'BASIS SCHOONGEVEEGD!', color: '#55ff55', life: 75, vy: -0.6 });
+        }
+      }
+
       function fireBullet() {
         if (isPaused || turret.cooldown > 0 || !turret.alive || gameState !== 'PLAYING') return;
 
@@ -1406,64 +934,75 @@
         const by = TURRET_Y + Math.sin(turret.angle) * barrelLen;
         const speed = 10;
 
-        // Mega Laserstraal snijdt door alles in een rechte lijn
         if (adminCheats.laserBeam) {
-          laserVisualTimer = 7;
-          const dx = Math.cos(turret.angle);
-          const dy = Math.sin(turret.angle);
+          laserVisualTimer = 8;
+          turret.cooldown = 5;
+          playSound('shoot');
+
+          const cos = Math.cos(turret.angle);
+          const sin = Math.sin(turret.angle);
 
           for (let j = aircrafts.length - 1; j >= 0; j--) {
             const a = aircrafts[j];
-            const dist = Math.abs((a.x - TURRET_X) * dy - (a.y - TURRET_Y) * dx);
-            const dot = (a.x - TURRET_X) * dx + (a.y - TURRET_Y) * dy;
-            if (dot > 0 && dist < (a.isMega ? 48 : 26)) {
-              createExplosion(a.x, a.y, ['#55ffff', '#ffffff', '#ff55ff'], 30);
-              addScore(a.points || 25, a.x, a.y - 12, '#55ffff');
+            const dx = a.x - TURRET_X;
+            const dy = a.y - TURRET_Y;
+            const proj = dx * cos + dy * sin;
+            const perp = Math.abs(dx * sin - dy * cos);
+            if (proj > 0 && perp < (a.isMega ? 48 : 28)) {
+              registerHitStreak(a.x, a.y);
+              createExplosion(a.x, a.y, ['#ff5555', '#ffff55', '#ffffff'], 26, 6);
+              addScore(a.points || 25, a.x, a.y - 10, '#ffff55');
               aircrafts.splice(j, 1);
             }
           }
 
           for (let j = paratroopers.length - 1; j >= 0; j--) {
             const p = paratroopers[j];
-            const dist = Math.abs((p.x - TURRET_X) * dy - (p.y - TURRET_Y) * dx);
-            const dot = (p.x - TURRET_X) * dx + (p.y - TURRET_Y) * dy;
-            if (dot > 0 && dist < 22) {
-              createExplosion(p.x, p.y, ['#55ffff', '#ffff55'], 20);
-              addScore(p.points || 25, p.x, p.y - 10, '#55ffff');
+            const dx = p.x - TURRET_X;
+            const dy = p.y - TURRET_Y;
+            const proj = dx * cos + dy * sin;
+            const perp = Math.abs(dx * sin - dy * cos);
+            if (proj > 0 && perp < 24) {
+              registerHitStreak(p.x, p.y);
+              createExplosion(p.x, p.y, ['#ff5555', '#ffff55'], 16);
+              addScore(p.points || 25, p.x, p.y - 10, '#ff55ff');
               paratroopers.splice(j, 1);
             }
           }
-
-          turret.cooldown = 6;
-          playSound('shoot');
           return;
         }
 
         const bulletRadius = adminCheats.bigBullets ? 14 : 3;
+        const isFever = getComboMultiplier() >= 4;
 
-        if (adminCheats.rapidFire) {
-          // Spreidschot van 3 kogels zonder puntverlies
+        if (adminCheats.rapidFire || activePowerUp.type === 'TRISHOT' || isFever) {
           [-0.12, 0, 0.12].forEach(function (offset) {
             bullets.push({
               x: bx,
               y: by,
               vx: Math.cos(turret.angle + offset) * (speed + 2),
               vy: Math.sin(turret.angle + offset) * (speed + 2),
-              radius: bulletRadius
+              radius: bulletRadius,
+              hasHit: false,
+              bounces: 0
             });
           });
-          turret.cooldown = 2;
+          turret.cooldown = adminCheats.rapidFire ? 2 : 7;
+          if (!adminCheats.rapidFire && !isFever) {
+            score -= 1;
+            updateScoreUI();
+          }
         } else {
           bullets.push({
             x: bx,
             y: by,
             vx: Math.cos(turret.angle) * speed,
             vy: Math.sin(turret.angle) * speed,
-            radius: bulletRadius
+            radius: bulletRadius,
+            hasHit: false,
+            bounces: 0
           });
-          turret.cooldown = 10;
-
-          // Elk schot kost 1 punt; score mag negatief worden
+          turret.cooldown = activePowerUp.type === 'RAPID' ? 4 : 10;
           score -= 1;
           updateScoreUI();
         }
@@ -1471,119 +1010,112 @@
         playSound('shoot');
       }
 
+      // Spawners
       function spawnAircraft() {
         const fromLeft = Math.random() < 0.5;
-        const isJet = wave >= 2 && Math.random() < Math.min(0.45, (wave - 1) * 0.12);
-        const y = 55 + Math.random() * 115;
-        const baseSpeed = isJet ? (3.5 + wave * 0.25) : (2.0 + wave * 0.18);
+        const isJet = wave >= 2 && Math.random() < 0.35;
+        const y = 55 + Math.random() * 145;
+        const baseSpeed = isJet ? 3.5 + wave * 0.25 : 2.0 + wave * 0.18;
 
         aircrafts.push({
-          x: fromLeft ? -55 : W + 55,
+          x: fromLeft ? -45 : W + 45,
           y: y,
-          dir: fromLeft ? 1 : -1,
-          speed: baseSpeed,
+          vx: fromLeft ? baseSpeed : -baseSpeed,
           type: isJet ? 'jet' : 'heli',
           isMega: false,
           points: 25,
-          rotorTick: 0,
-          dropsLeft: isJet ? 1 : (1 + Math.floor(Math.random() * 2)),
-          nextDropX: fromLeft
-            ? (80 + Math.random() * (W - 160))
-            : (W - 80 - Math.random() * (W - 160))
+          hasDropped: false
         });
       }
 
       function spawnMegaAircraft() {
         const fromLeft = Math.random() < 0.5;
         aircrafts.push({
-          x: fromLeft ? -95 : W + 95,
-          y: 72,
-          dir: fromLeft ? 1 : -1,
-          speed: 2.3 + Math.min(1.5, wave * 0.08),
+          x: fromLeft ? -80 : W + 80,
+          y: 78,
+          vx: fromLeft ? 2.6 : -2.6,
           type: 'mega',
           isMega: true,
           points: 100,
-          rotorTick: 0,
-          dropsLeft: 3,
-          nextDropX: fromLeft ? 160 : (W - 160)
+          hasDropped: false
         });
       }
 
-      function spawnParatrooper(x, y, isMegaDrop) {
-        if (Math.abs(x - TURRET_X) < 60) {
-          x += x < TURRET_X ? -64 : 64;
-        }
-        x = Math.max(24, Math.min(W - 24, x));
-
-        // Kies een type parachutist op basis van de huidige golf
-        let trooperType = 'normal';
-        const roll = Math.random();
-        if (isMegaDrop || roll < 0.12) {
-          trooperType = 'vip'; // Gouden VIP (bonus punten!)
-        } else if (wave >= 2 && roll < 0.34) {
-          trooperType = 'speed'; // Snelle verkenner met gestreepte chute
-        } else if (wave >= 3 && roll < 0.52) {
-          trooperType = 'heavy'; // Gepantserde soldaat (2 HP, zwaardere chute)
+      function spawnParatrooper(x, y, forcedType) {
+        let type = forcedType || 'standard';
+        if (!forcedType) {
+          const r = Math.random();
+          if (wave >= 3 && r < 0.14) type = 'vip';
+          else if (wave >= 2 && r < 0.34) type = 'heavy';
+          else if (r < 0.56) type = 'speedster';
         }
 
-        const baseVy = 1.15 + Math.min(0.8, wave * 0.06);
-        let vy = baseVy;
+        let fallSpeed = 1.05 + Math.min(0.9, wave * 0.06);
         let hp = 1;
         let points = 25;
 
-        if (trooperType === 'speed') {
-          vy = baseVy * 1.48;
+        if (type === 'speedster') {
+          fallSpeed *= 1.45;
           points = 40;
-        } else if (trooperType === 'heavy') {
-          vy = baseVy * 0.85;
+        } else if (type === 'heavy') {
+          fallSpeed *= 0.85;
           hp = 2;
           points = 50;
-        } else if (trooperType === 'vip') {
-          vy = baseVy * 1.18;
+        } else if (type === 'vip') {
+          fallSpeed *= 1.15;
           points = 75;
         }
 
         paratroopers.push({
           x: x,
-          y: y + 14,
-          vy: vy,
-          type: trooperType,
-          hp: hp,
-          maxHp: hp,
-          points: points,
+          y: y,
+          fallSpeed: fallSpeed,
           hasChute: true,
-          fallSpeed: 0,
-          swayOffset: Math.random() * Math.PI * 2
+          type: type,
+          hp: hp,
+          points: points
         });
       }
 
-      function triggerAssault(side) {
-        if (adminCheats.godMode) return;
-        gameState = 'ASSAULT';
-        const troopers = side === 'left' ? landedLeft : landedRight;
-        assaultSquad = {
-          side: side,
-          phase: 'MARCH',
-          timer: 0,
-          troopers: troopers.map(function (t, idx) {
-            return {
-              x: t.x,
-              y: GROUND_Y,
-              type: t.type || 'normal',
-              targetOffset: idx
-            };
-          })
-        };
+      function checkGroundAssault() {
+        if (adminCheats.godMode || !turret.alive) return;
+        if (landedLeft.length >= 4 || landedRight.length >= 4) {
+          turret.alive = false;
+          gameState = 'GAMEOVER';
+          playSound('gameover');
+          createExplosion(TURRET_X, TURRET_Y, ['#ff5555', '#ffff55', '#ffffff', '#ff55ff'], 55, 14);
+
+          setTimeout(function () {
+            overlayTitle.textContent = 'GAME OVER';
+            overlaySubtitle.textContent = 'EINDSCORE: ' + score + ' PT (GOLF ' + wave + ' | MAX COMBO: ' + bestCombo + 'x)';
+            if (score < 0) {
+              overlaySubtitle.classList.add('negative');
+            } else {
+              overlaySubtitle.classList.remove('negative');
+            }
+            startBtn.textContent = 'OPNIEUW SPELEN';
+            overlay.classList.remove('hidden');
+          }, 1250);
+        }
       }
 
       function startGame() {
         initAudio();
         score = 0;
         wave = 1;
+        rainbowBossSpawnedForWave = 0;
+        comboCount = 0;
+        comboTimer = 0;
+        bestCombo = 0;
+        powerUpCrates = [];
+        activePowerUp = { type: null, timer: 0 };
+        screenShake = 0;
+        hitFlash = 0;
         isPaused = false;
         pauseBtn.textContent = 'PAUZE';
         pauseBtn.classList.remove('paused');
         updateScoreUI();
+        updateComboUI();
         waveEl.textContent = '1';
         frameCount = 0;
 
@@ -1600,37 +1132,10 @@
         landedRight = [];
         particles = [];
         floatingTexts = [];
-        assaultSquad = null;
-        rainbowBossSpawnedForWave = 0;
 
-        overlaySubtitle.classList.remove('negative');
-        gameState = 'PLAYING';
         overlay.classList.add('hidden');
+        gameState = 'PLAYING';
         spawnAircraft();
-      }
-
-      startBtn.addEventListener('click', startGame);
-
-      function endGame() {
-        gameState = 'GAMEOVER';
-        isPaused = false;
-        pauseBtn.textContent = 'PAUZE';
-        pauseBtn.classList.remove('paused');
-        turret.alive = false;
-        createExplosion(TURRET_X, TURRET_Y + 12, ['#ff5555', '#ffff55', '#ffffff', '#55ffff'], 65);
-        playSound('gameover');
-
-        setTimeout(function () {
-          overlayTitle.textContent = 'GAME OVER';
-          overlaySubtitle.textContent = 'EINDSCORE: ' + score + ' PUNTEN (GOLF ' + wave + ')';
-          if (score < 0) {
-            overlaySubtitle.classList.add('negative');
-          } else {
-            overlaySubtitle.classList.remove('negative');
-          }
-          startBtn.textContent = 'OPNIEUW SPELEN';
-          overlay.classList.remove('hidden');
-        }, 1250);
       }
 
       // ==========================================
@@ -1641,81 +1146,57 @@
         frameCount++;
         if (laserVisualTimer > 0) laserVisualTimer--;
         if (pinballBumperTimer > 0) pinballBumperTimer--;
+        if (screenShake > 0) screenShake = Math.max(0, screenShake - 0.6);
+        if (hitFlash > 0) hitFlash--;
+
+        if (comboTimer > 0) {
+          comboTimer--;
+          if (comboTimer === 0) {
+            resetCombo();
+          }
+        }
+
+        if (activePowerUp.timer > 0) {
+          activePowerUp.timer--;
+          if (activePowerUp.timer === 0) {
+            activePowerUp.type = null;
+          }
+        }
+
         const timeScale = adminCheats.freezeEnemies ? 0 : (adminCheats.slowMo ? 0.35 : (adminCheats.fastMo ? 2.5 : 1));
 
-        if (gameState === 'PLAYING' && turret.alive) {
+        // Kanon besturing
+        if (turret.alive && gameState === 'PLAYING') {
+          if (turret.cooldown > 0) turret.cooldown--;
+
           if (adminCheats.autoAim) {
             let target = null;
-            let bestScore = Infinity;
-            for (let i = 0; i < paratroopers.length; i++) {
-              const distToGround = GROUND_Y - paratroopers[i].y;
-              if (distToGround < bestScore) {
-                bestScore = distToGround;
-                target = paratroopers[i];
-              }
-            }
-            if (!target && aircrafts.length > 0) {
+            if (paratroopers.length > 0) {
+              target = paratroopers.reduce(function (lowest, p) {
+                return p.y > lowest.y ? p : lowest;
+              }, paratroopers[0]);
+            } else if (aircrafts.length > 0) {
               target = aircrafts[0];
             }
             if (target) {
-              const desired = Math.atan2(target.y - TURRET_Y, target.x - TURRET_X);
-              turret.angle = Math.max(-Math.PI + 0.18, Math.min(-0.18, desired));
+              turret.angle = Math.atan2(target.y - TURRET_Y, target.x - TURRET_X);
               fireBullet();
             }
           } else {
-            const rotSpeed = 0.048;
+            const rotSpeed = 0.055;
             if (keys['ArrowLeft'] || keys['KeyA']) {
-              turret.angle = Math.max(-Math.PI + 0.18, turret.angle - rotSpeed);
+              turret.angle = Math.max(-Math.PI + 0.15, turret.angle - rotSpeed);
             }
             if (keys['ArrowRight'] || keys['KeyD']) {
-              turret.angle = Math.min(-0.18, turret.angle + rotSpeed);
+              turret.angle = Math.min(-0.15, turret.angle + rotSpeed);
             }
-            if (keys['Space'] || isMouseDown) {
+            if (mouseDown || keys['Space']) {
               fireBullet();
             }
           }
         }
 
-        for (let i = lightningBolts.length - 1; i >= 0; i--) {
-          lightningBolts[i].life--;
-          if (lightningBolts[i].life <= 0) lightningBolts.splice(i, 1);
-        }
-
-        // Meteoren bijwerken
-        for (let i = meteors.length - 1; i >= 0; i--) {
-          const m = meteors[i];
-          m.x += m.vx;
-          m.y += m.vy;
-
-          for (let j = aircrafts.length - 1; j >= 0; j--) {
-            const a = aircrafts[j];
-            if (Math.abs(m.x - a.x) < (a.isMega ? 55 : 32) && Math.abs(m.y - a.y) < 26) {
-              createExplosion(a.x, a.y, ['#ff8833', '#ffff55', '#ffffff'], 28);
-              playSound('explosion');
-              addScore(a.points || 25, a.x, a.y - 10, '#ff8833');
-              aircrafts.splice(j, 1);
-            }
-          }
-
-          for (let j = paratroopers.length - 1; j >= 0; j--) {
-            const p = paratroopers[j];
-            if (Math.abs(m.x - p.x) < 22 && Math.abs(m.y - p.y) < 22) {
-              createExplosion(p.x, p.y, ['#ff8833', '#ffff55'], 18);
-              playSound('explosion');
-              addScore(p.points || 25, p.x, p.y - 10, '#ff8833');
-              paratroopers.splice(j, 1);
-            }
-          }
-
-          if (m.y >= GROUND_Y) {
-            createExplosion(m.x, GROUND_Y - 4, ['#ff8833', '#ff5555', '#ffff55'], 20);
-            playSound('explosion');
-            meteors.splice(i, 1);
-          }
-        }
-
-        if (turret.cooldown > 0) turret.cooldown--;
-
+        // Vijanden & Power-up kratten spawnen
         if (gameState === 'PLAYING') {
           const spawnInterval = Math.max(55, 130 - wave * 10);
           if (frameCount % spawnInterval === 0 || aircrafts.length === 0) {
@@ -1723,39 +1204,117 @@
               spawnAircraft();
             }
           }
+          if (frameCount % 480 === 240 && powerUpCrates.length < 2) {
+            spawnPowerUpCrate();
+          }
         }
 
+        // Orbital Satelliet-Laser
+        if (adminCheats.orbitalLaser && gameState === 'PLAYING') {
+          orbitalX += 5.5 * orbitalDir;
+          if (orbitalX > W - 30) { orbitalX = W - 30; orbitalDir = -1; }
+          if (orbitalX < 30) { orbitalX = 30; orbitalDir = 1; }
+
+          for (let j = aircrafts.length - 1; j >= 0; j--) {
+            if (Math.abs(aircrafts[j].x - orbitalX) < 28) {
+              createExplosion(aircrafts[j].x, aircrafts[j].y, ['#ff5555', '#ffff55'], 18);
+              addScore(aircrafts[j].points || 25, aircrafts[j].x, aircrafts[j].y, '#ff5555');
+              aircrafts.splice(j, 1);
+            }
+          }
+          for (let j = paratroopers.length - 1; j >= 0; j--) {
+            if (Math.abs(paratroopers[j].x - orbitalX) < 20) {
+              createExplosion(paratroopers[j].x, paratroopers[j].y, ['#ff5555', '#ffff55'], 14);
+              addScore(paratroopers[j].points || 25, paratroopers[j].x, paratroopers[j].y, '#ff5555');
+              paratroopers.splice(j, 1);
+            }
+          }
+        }
+
+        // UFO Ontvoeringstraal
+        if (adminCheats.ufoAbduction && gameState === 'PLAYING') {
+          ufoX += 3.2 * ufoDir;
+          if (ufoX > W - 60) { ufoX = W - 60; ufoDir = -1; }
+          if (ufoX < 60) { ufoX = 60; ufoDir = 1; }
+
+          for (let j = paratroopers.length - 1; j >= 0; j--) {
+            const p = paratroopers[j];
+            if (Math.abs(p.x - ufoX) < 38) {
+              p.y -= 6.5;
+              if (p.y <= 68) {
+                createExplosion(p.x, 68, ['#55ff55', '#ffff55'], 14);
+                addScore((p.points || 25) + 25, p.x, 76, '#55ff55');
+                paratroopers.splice(j, 1);
+              }
+            }
+          }
+        }
+
+        // Zwart Gat in de lucht
+        if (adminCheats.blackHole && gameState === 'PLAYING') {
+          const bhX = W / 2;
+          const bhY = 230;
+          for (let j = aircrafts.length - 1; j >= 0; j--) {
+            const a = aircrafts[j];
+            const dx = bhX - a.x;
+            const dy = bhY - a.y;
+            const dist = Math.hypot(dx, dy) || 1;
+            a.x += (dx / dist) * 4.5;
+            a.y += (dy / dist) * 4.5;
+            if (dist < 26) {
+              createExplosion(bhX, bhY, ['#ff55ff', '#55ffff'], 20);
+              addScore(a.points || 25, bhX, bhY - 12, '#ff55ff');
+              aircrafts.splice(j, 1);
+            }
+          }
+          for (let j = paratroopers.length - 1; j >= 0; j--) {
+            const p = paratroopers[j];
+            const dx = bhX - p.x;
+            const dy = bhY - p.y;
+            const dist = Math.hypot(dx, dy) || 1;
+            p.x += (dx / dist) * 4.8;
+            p.y += (dy / dist) * 4.8;
+            if (dist < 24) {
+              createExplosion(bhX, bhY, ['#ff55ff', '#ffff55'], 16);
+              addScore(p.points || 25, bhX, bhY - 12, '#ff55ff');
+              paratroopers.splice(j, 1);
+            }
+          }
+        }
+
+        // Power-up kratten bijwerken
+        for (let i = powerUpCrates.length - 1; i >= 0; i--) {
+          const c = powerUpCrates[i];
+          c.y += c.vy;
+          c.x += Math.sin(frameCount * 0.05 + c.sway) * 0.8;
+          if (c.y >= GROUND_Y - 12) {
+            powerUpCrates.splice(i, 1);
+          }
+        }
+
+        // Kogels bijwerken
         for (let i = bullets.length - 1; i >= 0; i--) {
           const b = bullets[i];
           const bRad = b.radius || 3;
 
-          if (adminCheats.homingBullets) {
-            let closest = null;
+          if (adminCheats.homingMissiles) {
+            let nearest = null;
             let bestDist = Infinity;
-            for (let k = 0; k < aircrafts.length; k++) {
-              const d = Math.hypot(aircrafts[k].x - b.x, aircrafts[k].y - b.y);
-              if (d < bestDist) {
-                bestDist = d;
-                closest = aircrafts[k];
-              }
+            paratroopers.forEach(function (p) {
+              const d = Math.hypot(p.x - b.x, p.y - b.y);
+              if (d < bestDist) { bestDist = d; nearest = p; }
+            });
+            if (!nearest) {
+              aircrafts.forEach(function (a) {
+                const d = Math.hypot(a.x - b.x, a.y - b.y);
+                if (d < bestDist) { bestDist = d; nearest = a; }
+              });
             }
-            for (let k = 0; k < paratroopers.length; k++) {
-              const d = Math.hypot(paratroopers[k].x - b.x, paratroopers[k].y - b.y);
-              if (d < bestDist) {
-                bestDist = d;
-                closest = paratroopers[k];
-              }
-            }
-            if (closest) {
-              const spd = Math.hypot(b.vx, b.vy);
-              const desired = Math.atan2(closest.y - b.y, closest.x - b.x);
-              const current = Math.atan2(b.vy, b.vx);
-              let diff = desired - current;
-              while (diff > Math.PI) diff -= Math.PI * 2;
-              while (diff < -Math.PI) diff += Math.PI * 2;
-              const nextAng = current + Math.max(-0.22, Math.min(0.22, diff));
-              b.vx = Math.cos(nextAng) * spd;
-              b.vy = Math.sin(nextAng) * spd;
+            if (nearest) {
+              const spd = Math.hypot(b.vx, b.vy) || 10;
+              const ang = Math.atan2(nearest.y - b.y, nearest.x - b.x);
+              b.vx = Math.cos(ang) * spd;
+              b.vy = Math.sin(ang) * spd;
             }
           }
 
@@ -1763,37 +1322,52 @@
           b.y += b.vy;
 
           if (adminCheats.ricochetBullets) {
-            if (b.bounces === undefined) b.bounces = 0;
-            if (b.x <= bRad || b.x >= W - bRad) {
-              b.vx = -b.vx;
-              b.x = Math.max(bRad + 1, Math.min(W - bRad - 1, b.x));
-              b.bounces++;
-            }
-            if (b.y <= bRad) {
-              b.vy = -b.vy;
-              b.y = bRad + 1;
-              b.bounces++;
-            }
+            if (b.x < 6) { b.x = 6; b.vx = Math.abs(b.vx); b.bounces = (b.bounces || 0) + 1; }
+            if (b.x > W - 6) { b.x = W - 6; b.vx = -Math.abs(b.vx); b.bounces = (b.bounces || 0) + 1; }
+            if (b.y < 36) { b.y = 36; b.vy = Math.abs(b.vy); b.bounces = (b.bounces || 0) + 1; }
             if (b.bounces > 5 || b.y > GROUND_Y) {
+              if (!b.hasHit) resetCombo();
               bullets.splice(i, 1);
               continue;
             }
           } else if (b.x < -20 || b.x > W + 20 || b.y < -20 || b.y > GROUND_Y) {
+            if (!b.hasHit) resetCombo();
             bullets.splice(i, 1);
             continue;
           }
 
           let bulletHit = false;
 
+          // Check Power-up Kratten
+          for (let j = powerUpCrates.length - 1; j >= 0; j--) {
+            const c = powerUpCrates[j];
+            if (Math.abs(b.x - c.x) < (18 + bRad) && Math.abs(b.y - c.y) < (18 + bRad)) {
+              b.hasHit = true;
+              activateCratePowerUp(c);
+              powerUpCrates.splice(j, 1);
+              bulletHit = true;
+              break;
+            }
+          }
+
+          if (bulletHit) {
+            if (!adminCheats.bigBullets) bullets.splice(i, 1);
+            continue;
+          }
+
+          // Check Vliegtuigen
           for (let j = aircrafts.length - 1; j >= 0; j--) {
             const a = aircrafts[j];
             const hitW = (a.isMega ? 52 : 28) + bRad;
             const hitH = (a.isMega ? 24 : 16) + bRad;
             if (Math.abs(b.x - a.x) < hitW && Math.abs(b.y - a.y) < hitH) {
+              b.hasHit = true;
+              hitFlash = 3;
+              registerHitStreak(a.x, a.y);
               const expColors = a.isMega
                 ? ['#ff55ff', '#ffff55', '#55ff55', '#55ffff', '#ff55ff', '#ffffff']
                 : ['#55ffff', '#ff55ff', '#ffff55'];
-              createExplosion(a.x, a.y, expColors, a.isMega ? 48 : 26);
+              createExplosion(a.x, a.y, expColors, a.isMega ? 48 : 26, a.isMega ? 10 : 5);
               playSound('explosion');
               addScore(a.points || 25, a.x, a.y - 12, a.isMega ? '#ffff55' : '#55ffff');
               aircrafts.splice(j, 1);
@@ -1807,11 +1381,14 @@
             continue;
           }
 
+          // Check Parachutisten
           for (let j = paratroopers.length - 1; j >= 0; j--) {
             const p = paratroopers[j];
             const sizeMult = adminCheats.giantTroops ? 2 : (adminCheats.miniTroops ? 0.5 : 1);
 
             if (p.hasChute && Math.abs(b.x - p.x) < (17 * sizeMult + bRad) && b.y >= (p.y - 28 * sizeMult - bRad) && b.y <= (p.y - 7 * sizeMult + bRad)) {
+              b.hasHit = true;
+              registerHitStreak(p.x, p.y);
               p.hasChute = false;
               p.fallSpeed = 1.6;
               createExplosion(p.x, p.y - 16 * sizeMult, ['#ffffff', '#55ffff'], 10);
@@ -1822,9 +1399,10 @@
             }
 
             if (Math.abs(b.x - p.x) < (11 * sizeMult + bRad) && Math.abs(b.y - p.y) < (13 * sizeMult + bRad)) {
+              b.hasHit = true;
+              registerHitStreak(p.x, p.y);
               p.hp -= 1;
               if (p.hp > 0) {
-                // Pantser geraakt (bijv. Heavy trooper)
                 createExplosion(p.x, p.y, ['#ffffff', '#55ffff'], 10);
                 playSound('chute');
                 floatingTexts.push({
@@ -1836,7 +1414,7 @@
                   vy: -0.7
                 });
               } else {
-                createExplosion(p.x, p.y, ['#ff55ff', '#ffff55', '#ff5555'], 18);
+                createExplosion(p.x, p.y, ['#ff55ff', '#ffff55', '#ff5555'], 18, 4);
                 playSound('explosion');
                 addScore(p.points || 25, p.x, p.y - 10 * sizeMult, p.type === 'vip' ? '#ffff55' : '#ff55ff');
                 paratroopers.splice(j, 1);
@@ -1854,115 +1432,44 @@
         // Vliegtuigen bijwerken
         for (let i = aircrafts.length - 1; i >= 0; i--) {
           const a = aircrafts[i];
-          a.x += a.dir * a.speed * timeScale;
-          a.rotorTick++;
+          a.x += a.vx * timeScale;
 
-          if (adminCheats.blackHole) {
-            const bhX = W / 2;
-            const bhY = 175;
-            const dx = bhX - a.x;
-            const dy = bhY - a.y;
-            const dist = Math.hypot(dx, dy);
-            if (dist < 28) {
-              createExplosion(bhX, bhY, ['#aa66ff', '#ff55ff', '#ffffff'], 24);
-              playSound('explosion');
-              addScore(a.points || 25, bhX, bhY - 15, '#aa66ff');
-              aircrafts.splice(i, 1);
-              continue;
-            }
-            a.x += (dx / dist) * 4.5;
-            a.y += (dy / dist) * 4.5;
-          }
-
-          if (gameState === 'PLAYING' && a.dropsLeft > 0 && timeScale > 0) {
-            const passedDrop = (a.dir === 1 && a.x >= a.nextDropX) || (a.dir === -1 && a.x <= a.nextDropX);
-            if (passedDrop) {
-              spawnParatrooper(a.x, a.y, a.isMega);
-              a.dropsLeft--;
-              if (a.dropsLeft > 0) {
-                a.nextDropX = a.x + a.dir * (90 + Math.random() * 140);
+          if (gameState === 'PLAYING' && !a.hasDropped && timeScale > 0) {
+            const dropProb = a.isMega ? 0.035 : 0.015;
+            if (a.x > 60 && a.x < W - 60 && Math.abs(a.x - TURRET_X) > 75 && Math.random() < dropProb) {
+              spawnParatrooper(a.x, a.y + 12);
+              if (!a.isMega) {
+                a.hasDropped = true;
               }
             }
           }
 
-          if ((a.dir === 1 && a.x > W + 110) || (a.dir === -1 && a.x < -110)) {
+          if (a.x < -90 || a.x > W + 90) {
             aircrafts.splice(i, 1);
           }
         }
 
-        // Orbital Satelliet-Laser beweegt heen en weer en verdampt vijanden eronder
-        if (adminCheats.orbitalLaser) {
-          orbitalX += orbitalDir * 5.2;
-          if (orbitalX > W - 40) { orbitalX = W - 40; orbitalDir = -1; }
-          if (orbitalX < 40) { orbitalX = 40; orbitalDir = 1; }
-
-          for (let j = aircrafts.length - 1; j >= 0; j--) {
-            if (Math.abs(aircrafts[j].x - orbitalX) < (aircrafts[j].isMega ? 52 : 28)) {
-              createExplosion(aircrafts[j].x, aircrafts[j].y, ['#ff5555', '#ffff55', '#ffffff'], 25);
-              playSound('explosion');
-              addScore(aircrafts[j].points || 25, aircrafts[j].x, aircrafts[j].y - 10, '#ff5555');
-              aircrafts.splice(j, 1);
-            }
-          }
-          for (let j = paratroopers.length - 1; j >= 0; j--) {
-            if (Math.abs(paratroopers[j].x - orbitalX) < 20) {
-              createExplosion(paratroopers[j].x, paratroopers[j].y, ['#ff5555', '#ffff55'], 16);
-              playSound('explosion');
-              addScore(paratroopers[j].points || 25, paratroopers[j].x, paratroopers[j].y - 10, '#ff5555');
-              paratroopers.splice(j, 1);
-            }
-          }
-        }
-
-        // UFO Ontvoeringstraal zweeft rond en zuigt parachutisten naar binnen
-        if (adminCheats.ufoAbduction) {
-          ufoX = W / 2 + Math.sin(frameCount * 0.025) * (W / 2 - 90);
-          for (let j = paratroopers.length - 1; j >= 0; j--) {
-            const p = paratroopers[j];
-            if (Math.abs(p.x - ufoX) < 55 && p.y > 68) {
-              p.x += (ufoX - p.x) * 0.12;
-              p.y -= 4.2;
-              if (p.y <= 78) {
-                createExplosion(ufoX, 74, ['#55ff55', '#ffff55', '#ffffff'], 16);
-                playSound('chute');
-                addScore((p.points || 25) + 15, ufoX, 95, '#55ff55');
-                paratroopers.splice(j, 1);
-              }
-            }
-          }
-        }
-
+        // Vallende parachutisten bijwerken
         for (let i = paratroopers.length - 1; i >= 0; i--) {
           const p = paratroopers[i];
 
-          // Pinball Stuiter-Chaos: parachutisten stuiteren als flipperballen en scoren bij elke botsing
-          if (pinballBumperTimer > 0) {
-            if (p.pinballVx === undefined) {
-              const ang = Math.random() * Math.PI * 2;
-              p.pinballVx = Math.cos(ang) * 8.5;
-              p.pinballVy = Math.sin(ang) * 8.5;
-              p.pinballHits = 0;
-            }
-            p.x += p.pinballVx;
-            p.y += p.pinballVy;
+          if (pinballBumperTimer > 0 && timeScale > 0) {
+            p.x += (p.pinballVx || 5) * timeScale;
+            p.y += (p.pinballVy || -5) * timeScale;
+
             let bounced = false;
-            if (p.x <= 22 || p.x >= W - 22) {
-              p.pinballVx = -p.pinballVx;
-              p.x = Math.max(23, Math.min(W - 23, p.x));
-              bounced = true;
-            }
-            if (p.y <= 35 || p.y >= GROUND_Y - 14) {
-              p.pinballVy = -p.pinballVy;
-              p.y = Math.max(36, Math.min(GROUND_Y - 15, p.y));
-              bounced = true;
-            }
+            if (p.x < 16) { p.x = 16; p.pinballVx = Math.abs(p.pinballVx || 5); bounced = true; }
+            if (p.x > W - 16) { p.x = W - 16; p.pinballVx = -Math.abs(p.pinballVx || 5); bounced = true; }
+            if (p.y < 45) { p.y = 45; p.pinballVy = Math.abs(p.pinballVy || 5); bounced = true; }
+            if (p.y > GROUND_Y - 12) { p.y = GROUND_Y - 12; p.pinballVy = -Math.abs(p.pinballVy || 5); bounced = true; }
+
             if (bounced) {
-              p.pinballHits = (p.pinballHits || 0) + 1;
-              createExplosion(p.x, p.y, ['#ff55ff', '#ffff55', '#55ffff'], 10);
+              p.bounces = (p.bounces || 0) + 1;
               playSound('chute');
-              addScore(20, p.x, p.y - 10, '#ff55ff');
-              if (p.pinballHits >= 5) {
-                createExplosion(p.x, p.y, ['#ffff55', '#ff5555', '#ffffff'], 22);
+              createExplosion(p.x, p.y, ['#55ff55', '#ffff55'], 6);
+              addScore(20, p.x, p.y - 10, '#55ff55');
+              if (p.bounces >= 5) {
+                createExplosion(p.x, p.y, ['#ff55ff', '#ffff55', '#ffffff'], 22, 4);
                 playSound('explosion');
                 addScore(p.points || 25, p.x, p.y - 12, '#ffff55');
                 paratroopers.splice(i, 1);
@@ -1971,28 +1478,14 @@
             continue;
           }
 
-          // Bunker Super-Magneet trekt parachutisten recht naar het kanon om ze te vernietigen
-          if (adminCheats.bunkerMagnet) {
+          if (adminCheats.magnetTurret && timeScale > 0) {
             const dx = TURRET_X - p.x;
-            const dy = TURRET_Y - p.y;
-            const dist = Math.hypot(dx, dy);
-            if (dist < 34) {
-              createExplosion(TURRET_X, TURRET_Y, ['#55ffff', '#ffffff', '#ff55ff'], 18);
-              playSound('explosion');
-              addScore(p.points || 25, TURRET_X, TURRET_Y - 22, '#55ffff');
-              paratroopers.splice(i, 1);
-              continue;
-            }
-            p.x += (dx / dist) * 5.2;
-            p.y += (dy / dist) * 5.2;
-            continue;
-          }
-
-          // Energie-Schild Koepel verdampt alles binnen straal rond bunker
-          if (adminCheats.shieldDome) {
-            const shieldDist = Math.hypot(p.x - TURRET_X, p.y - GROUND_Y);
-            if (shieldDist < 135) {
-              createExplosion(p.x, p.y, ['#55ffff', '#ffffff', '#ff55ff'], 18);
+            const dy = (TURRET_Y - 15) - p.y;
+            const dist = Math.hypot(dx, dy) || 1;
+            p.x += (dx / dist) * 5.5 * timeScale;
+            p.y += (dy / dist) * 5.5 * timeScale;
+            if (dist < 28) {
+              createExplosion(p.x, p.y, ['#55ffff', '#ffff55', '#ffffff'], 16);
               playSound('explosion');
               addScore(p.points || 25, p.x, p.y - 10, '#55ffff');
               paratroopers.splice(i, 1);
@@ -2000,123 +1493,57 @@
             }
           }
 
-          if (adminCheats.blackHole) {
-            const bhX = W / 2;
-            const bhY = 175;
-            const dx = bhX - p.x;
-            const dy = bhY - p.y;
-            const dist = Math.hypot(dx, dy);
-            if (dist < 24) {
-              createExplosion(bhX, bhY, ['#aa66ff', '#55ffff', '#ffffff'], 18);
-              playSound('explosion');
-              addScore(p.points || 25, bhX, bhY - 15, '#aa66ff');
-              paratroopers.splice(i, 1);
-              continue;
-            }
-            p.x += (dx / dist) * 4.8 + (-dy / dist) * 2.8;
-            p.y += (dy / dist) * 4.8 + (dx / dist) * 2.8;
-            continue;
-          }
-
-          if (adminCheats.tornadoWind && timeScale > 0) {
-            p.x += Math.sin(frameCount * 0.08 + p.swayOffset) * 5.5 * timeScale;
+          if (adminCheats.windStorm && timeScale > 0) {
+            p.x += Math.sin(frameCount * 0.1 + i) * 3.8 * timeScale;
             p.x = Math.max(20, Math.min(W - 20, p.x));
           }
 
-          if (adminCheats.zeroGravity) {
-            // Zweef langzaam omhoog en wiebel in de lucht
-            p.y = Math.max(40, p.y - 0.65 * timeScale);
-            p.x += Math.sin(frameCount * 0.06 + p.swayOffset) * 1.1 * timeScale;
-            continue;
+          p.y += p.fallSpeed * timeScale;
+          if (!p.hasChute) {
+            p.fallSpeed += 0.12 * timeScale;
           }
 
-          if (p.hasChute) {
-            p.y += p.vy * timeScale;
-            p.x += Math.sin(frameCount * 0.04 + p.swayOffset) * 0.35 * timeScale;
-          } else {
-            p.fallSpeed += 0.22 * timeScale;
-            p.y += p.fallSpeed * timeScale;
+          if (adminCheats.shieldDome && timeScale > 0) {
+            const distShield = Math.hypot(p.x - TURRET_X, p.y - GROUND_Y);
+            if (distShield < 155) {
+              createExplosion(p.x, p.y, ['#55ffff', '#ffffff'], 16);
+              playSound('chute');
+              addScore(p.points || 25, p.x, p.y - 10, '#55ffff');
+              paratroopers.splice(i, 1);
+              continue;
+            }
           }
 
-          if (p.y >= GROUND_Y - 8) {
-            if (!p.hasChute) {
-              createExplosion(p.x, GROUND_Y - 4, ['#ff5555', '#ffaa00'], 14);
-              playSound('splat');
-              addScore(10, p.x, GROUND_Y - 18, '#55ff55');
-              paratroopers.splice(i, 1);
-            } else if (adminCheats.godMode) {
-              createExplosion(p.x, GROUND_Y - 4, ['#55ffff', '#ffff55'], 12);
-              playSound('explosion');
-              addScore(p.points || 25, p.x, GROUND_Y - 18, '#55ffff');
-              paratroopers.splice(i, 1);
-            } else {
+          if (p.y >= GROUND_Y - 10) {
+            if (p.hasChute) {
               playSound('land');
-              const landedObj = { x: p.x, y: GROUND_Y, type: p.type || 'normal' };
-              if (p.x < TURRET_X) {
+              const landedObj = {
+                x: p.x,
+                y: GROUND_Y - 10,
+                side: p.x < TURRET_X ? 'left' : 'right',
+                type: p.type
+              };
+              if (landedObj.side === 'left') {
                 landedLeft.push(landedObj);
-                if (landedLeft.length >= 4 && gameState === 'PLAYING') {
-                  triggerAssault('left');
-                }
               } else {
                 landedRight.push(landedObj);
-                if (landedRight.length >= 4 && gameState === 'PLAYING') {
-                  triggerAssault('right');
-                }
               }
+              paratroopers.splice(i, 1);
+              checkGroundAssault();
+            } else {
+              playSound('splat');
+              createExplosion(p.x, GROUND_Y - 6, ['#ff5555', '#ffff55'], 14);
+              addScore(10, p.x, GROUND_Y - 22, '#ff5555');
               paratroopers.splice(i, 1);
             }
           }
         }
 
-        if (gameState === 'ASSAULT' && assaultSquad) {
-          const dir = assaultSquad.side === 'left' ? 1 : -1;
-          const baseStopX = TURRET_X - dir * 56;
-          const t = assaultSquad.troopers;
-
-          if (assaultSquad.phase === 'MARCH') {
-            let allInPosition = true;
-            t.sort(function (a, b) {
-              return assaultSquad.side === 'left' ? b.x - a.x : a.x - b.x;
-            });
-
-            t.forEach(function (soldier, idx) {
-              const targetX = baseStopX - dir * (idx * 18);
-              if (Math.abs(soldier.x - targetX) > 2) {
-                soldier.x += Math.sign(targetX - soldier.x) * 2.2;
-                allInPosition = false;
-              }
-            });
-
-            if (allInPosition) {
-              assaultSquad.phase = 'CLIMB';
-              assaultSquad.timer = 0;
-            }
-          } else if (assaultSquad.phase === 'CLIMB') {
-            assaultSquad.timer++;
-            if (t[1]) {
-              t[1].x += ((baseStopX - dir * 6) - t[1].x) * 0.08;
-              t[1].y += ((GROUND_Y - 16) - t[1].y) * 0.08;
-            }
-            if (t[2]) {
-              t[2].x += ((baseStopX + dir * 6) - t[2].x) * 0.07;
-              t[2].y += ((GROUND_Y - 32) - t[2].y) * 0.07;
-            }
-            if (t[3] && assaultSquad.timer > 35) {
-              t[3].x += (TURRET_X - t[3].x) * 0.08;
-              t[3].y += ((TURRET_Y + 6) - t[3].y) * 0.08;
-            }
-
-            if (assaultSquad.timer > 95) {
-              endGame();
-            }
-          }
-        }
-
+        // Partikels en zwevende teksten bijwerken
         for (let i = particles.length - 1; i >= 0; i--) {
           const pt = particles[i];
           pt.x += pt.vx;
           pt.y += pt.vy;
-          pt.vy += 0.08;
           pt.life--;
           if (pt.life <= 0) particles.splice(i, 1);
         }
@@ -2130,275 +1557,132 @@
       }
 
       // ==========================================
-      // 7. TEKENFUNCTIES
+      // 7. TEKENFUNCTIES (RENDERING)
       // ==========================================
-      function drawTrooper(x, y, hasChute, isFalling, theme, trooperType, hp) {
-        const type = trooperType || 'normal';
-        const scale = adminCheats.giantTroops ? 2 : (adminCheats.miniTroops ? 0.5 : 1);
-        ctx.save();
-        ctx.translate(Math.round(x), Math.round(y));
-        if (scale !== 1) {
-          ctx.scale(scale, scale);
-        }
-
-        if (hasChute) {
-          ctx.strokeStyle = '#ffffff';
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(-13, -15);
-          ctx.lineTo(-3, -4);
-          ctx.moveTo(13, -15);
-          ctx.lineTo(3, -4);
-          ctx.moveTo(0, -16);
-          ctx.lineTo(0, -5);
-          ctx.stroke();
-
-          // Parachute stijl per type
-          if (type === 'speed') {
-            // Compactere, aerodynamische oranje/rode chute
-            ctx.fillStyle = '#ff5555';
-            ctx.beginPath();
-            ctx.arc(0, -15, 12, Math.PI, 0, false);
-            ctx.fill();
-
-            ctx.fillStyle = '#ffff55';
-            ctx.beginPath();
-            ctx.arc(0, -15, 6, Math.PI, 0, false);
-            ctx.fill();
-          } else if (type === 'heavy') {
-            // Extra brede stalen/cyaan chute met dubbel spanbandje
-            ctx.fillStyle = '#3399ff';
-            ctx.beginPath();
-            ctx.arc(0, -16, 16, Math.PI, 0, false);
-            ctx.fill();
-
-            ctx.fillStyle = '#aaddff';
-            ctx.fillRect(-14, -18, 28, 3);
-          } else if (type === 'vip') {
-            // Gouden VIP parachute met glinstering
-            ctx.fillStyle = (Math.floor(frameCount / 5) % 2 === 0) ? '#ffdd22' : '#ffffff';
-            ctx.beginPath();
-            ctx.arc(0, -15, 14, Math.PI, 0, false);
-            ctx.fill();
-
-            ctx.fillStyle = '#ff8800';
-            ctx.beginPath();
-            ctx.arc(0, -15, 7, Math.PI, 0, false);
-            ctx.fill();
-          } else {
-            // Standaard soldaat chute
-            ctx.fillStyle = theme ? theme.chute : '#ff55ff';
-            ctx.beginPath();
-            ctx.arc(0, -15, 14, Math.PI, 0, false);
-            ctx.fill();
-
-            ctx.fillStyle = '#ffffff';
-            ctx.beginPath();
-            ctx.arc(0, -15, 7, Math.PI, 0, false);
-            ctx.fill();
-          }
-        }
-
-        // Uniform en helm per type parachutist
-        if (type === 'speed') {
-          // Speedster: rode helm met vizier, feloranje pak
-          ctx.fillStyle = '#ff5555';
-          ctx.fillRect(-3, -8, 6, 5);
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(-2, -6, 4, 2); // Vizier
-
-          ctx.fillStyle = '#ff9922';
-          ctx.fillRect(-4, -3, 8, 6);
-
-          ctx.fillStyle = '#ff5555';
-          if (isFalling && Math.floor(frameCount / 4) % 2 === 0) {
-            ctx.fillRect(-7, -7, 3, 4);
-            ctx.fillRect(4, -7, 3, 4);
-          } else {
-            ctx.fillRect(-6, -3, 2, 5);
-            ctx.fillRect(4, -3, 2, 5);
-          }
-
-          ctx.fillStyle = '#ffff55';
-          ctx.fillRect(-4, 3, 3, 5);
-          ctx.fillRect(1, 3, 3, 5);
-        } else if (type === 'heavy') {
-          // Heavy: bredere gepantserde torso en zware helm
-          ctx.fillStyle = '#aaddff';
-          ctx.fillRect(-4, -9, 8, 6);
-
-          // Pantserplaat (kleurt lichter als pantser nog heel is)
-          ctx.fillStyle = (hp === undefined || hp > 1) ? '#3399ff' : '#778899';
-          ctx.fillRect(-5, -3, 10, 7);
-          if (hp === undefined || hp > 1) {
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(-3, -2, 6, 2); // Borstpantser glans
-          }
-
-          ctx.fillStyle = '#aaddff';
-          if (isFalling && Math.floor(frameCount / 4) % 2 === 0) {
-            ctx.fillRect(-8, -7, 3, 4);
-            ctx.fillRect(5, -7, 3, 4);
-          } else {
-            ctx.fillRect(-7, -3, 2, 5);
-            ctx.fillRect(5, -3, 2, 5);
-          }
-
-          ctx.fillStyle = '#225599';
-          ctx.fillRect(-4, 4, 3, 5);
-          ctx.fillRect(1, 4, 3, 5);
-        } else if (type === 'vip') {
-          // Gouden VIP: kroontje/gouden helm en glinsterend goud pak
-          ctx.fillStyle = '#ffff55';
-          ctx.fillRect(-3, -9, 6, 6);
-          ctx.fillStyle = '#ff55ff';
-          ctx.fillRect(-2, -10, 4, 2); // Kroon-accent
-
-          ctx.fillStyle = (Math.floor(frameCount / 4) % 2 === 0) ? '#ffdd22' : '#ffffff';
-          ctx.fillRect(-4, -3, 8, 6);
-
-          ctx.fillStyle = '#ffff55';
-          if (isFalling && Math.floor(frameCount / 4) % 2 === 0) {
-            ctx.fillRect(-7, -7, 3, 4);
-            ctx.fillRect(4, -7, 3, 4);
-          } else {
-            ctx.fillRect(-6, -3, 2, 5);
-            ctx.fillRect(4, -3, 2, 5);
-          }
-
-          ctx.fillStyle = '#ff8800';
-          ctx.fillRect(-4, 3, 3, 5);
-          ctx.fillRect(1, 3, 3, 5);
-        } else {
-          // Standaard soldaat
-          ctx.fillStyle = '#ffff55';
-          ctx.fillRect(-3, -8, 6, 5);
-
-          ctx.fillStyle = '#55ffff';
-          ctx.fillRect(-4, -3, 8, 6);
-
-          ctx.fillStyle = '#ffff55';
-          if (isFalling && Math.floor(frameCount / 4) % 2 === 0) {
-            ctx.fillRect(-7, -7, 3, 4);
-            ctx.fillRect(4, -7, 3, 4);
-          } else {
-            ctx.fillRect(-6, -3, 2, 5);
-            ctx.fillRect(4, -3, 2, 5);
-          }
-
-          ctx.fillStyle = '#ff55ff';
-          ctx.fillRect(-4, 3, 3, 5);
-          ctx.fillRect(1, 3, 3, 5);
-        }
-
-        ctx.restore();
-      }
-
       function drawAircraft(a, theme) {
         ctx.save();
         ctx.translate(Math.round(a.x), Math.round(a.y));
-        ctx.scale(a.dir, 1);
+        if (a.vx < 0) ctx.scale(-1, 1);
 
         if (a.isMega) {
-          // Groot Regenboog Megavliegtuig (100 punten)
-          const rainbowHue = (frameCount * 8) % 360;
-          ctx.fillStyle = 'hsl(' + rainbowHue + ', 100%, 60%)';
-          ctx.beginPath();
-          ctx.moveTo(48, 4);
-          ctx.lineTo(-38, -12);
-          ctx.lineTo(-48, -22);
-          ctx.lineTo(-42, 12);
-          ctx.lineTo(28, 12);
-          ctx.closePath();
-          ctx.fill();
-
-          // Regenboog streep op romp
-          ctx.fillStyle = 'hsl(' + ((rainbowHue + 120) % 360) + ', 100%, 65%)';
-          ctx.fillRect(-30, -2, 60, 6);
-
-          // Cockpit & ramen
+          const rainbowCols = ['#ff55ff', '#ffff55', '#55ff55', '#55ffff'];
+          ctx.fillStyle = rainbowCols[Math.floor(frameCount / 4) % rainbowCols.length];
+          ctx.fillRect(-46, -12, 92, 24);
           ctx.fillStyle = '#ffffff';
-          ctx.fillRect(14, -7, 16, 6);
+          ctx.fillRect(-20, -18, 40, 8);
+          ctx.fillStyle = '#000000';
+          ctx.fillRect(18, -7, 16, 8);
           ctx.fillStyle = '#ffff55';
-          ctx.fillRect(-16, -6, 6, 4);
-          ctx.fillRect(-4, -6, 6, 4);
-
-          // Dubbele navlam
-          if (a.rotorTick % 2 === 0) {
-            ctx.fillStyle = '#ffff55';
-            ctx.fillRect(-58, -4, 14, 10);
-          }
-        } else if (a.type === 'heli') {
-          ctx.fillStyle = theme.heli;
-          ctx.fillRect(-16, -5, 28, 12);
-          ctx.fillRect(12, -2, 8, 8);
-          ctx.fillRect(-32, -2, 16, 4);
-          ctx.fillRect(-34, -7, 4, 10);
-
-          ctx.fillStyle = '#000022';
-          ctx.fillRect(6, -3, 8, 5);
-
-          ctx.fillStyle = theme.dome;
-          ctx.fillRect(-12, 7, 2, 4);
-          ctx.fillRect(6, 7, 2, 4);
-          ctx.fillRect(-16, 10, 28, 2);
-
-          ctx.fillStyle = '#ffffff';
-          const rotorW = (a.rotorTick % 4 < 2) ? 46 : 12;
-          ctx.fillRect(-2 - rotorW / 2, -9, rotorW, 2);
-          ctx.fillRect(-3, -7, 2, 2);
-        } else {
+          ctx.fillRect(-52, -4, 8, 8);
+        } else if (a.type === 'jet') {
           ctx.fillStyle = theme.jet;
           ctx.beginPath();
-          ctx.moveTo(26, 2);
-          ctx.lineTo(-22, -6);
-          ctx.lineTo(-28, -12);
-          ctx.lineTo(-24, 6);
-          ctx.lineTo(14, 6);
+          ctx.moveTo(28, 0);
+          ctx.lineTo(-22, -10);
+          ctx.lineTo(-16, 0);
+          ctx.lineTo(-22, 10);
           ctx.closePath();
           ctx.fill();
-
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(4, -3, 10, 4);
+        } else {
+          // Helikopter
+          ctx.fillStyle = theme.heli;
+          ctx.fillRect(-16, -7, 32, 14);
+          ctx.fillRect(-30, -3, 14, 5);
+          ctx.fillRect(-32, -8, 4, 12);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(4, -5, 10, 6);
+          // Rotorbladen
+          const rotorW = (frameCount % 4 < 2) ? 46 : 16;
           ctx.fillStyle = '#ffff55';
-          ctx.fillRect(2, -4, 10, 4);
-
-          if (a.rotorTick % 3 !== 0) {
-            ctx.fillStyle = '#ff5555';
-            ctx.fillRect(-35, -1, 8, 4);
-          }
+          ctx.fillRect(-rotorW / 2, -12, rotorW, 2);
+          ctx.fillRect(-1, -10, 2, 4);
         }
+        ctx.restore();
+      }
+
+      function drawTrooper(t, isLanded) {
+        const sizeMult = isLanded ? 1 : (adminCheats.giantTroops ? 2 : (adminCheats.miniTroops ? 0.5 : 1));
+        ctx.save();
+        ctx.translate(Math.round(t.x), Math.round(t.y));
+        ctx.scale(sizeMult, sizeMult);
+
+        if (!isLanded && t.hasChute) {
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(-14, -18);
+          ctx.lineTo(-5, -5);
+          ctx.moveTo(14, -18);
+          ctx.lineTo(5, -5);
+          ctx.moveTo(0, -20);
+          ctx.lineTo(0, -6);
+          ctx.stroke();
+
+          ctx.fillStyle = t.type === 'vip' ? '#ffff55' : (t.type === 'heavy' ? '#55ffff' : '#ff55ff');
+          ctx.beginPath();
+          ctx.arc(0, -18, 15, Math.PI, 0, false);
+          ctx.fill();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(0, -18, 7, Math.PI, 0, false);
+          ctx.fill();
+        }
+
+        // Helm
+        ctx.fillStyle = '#ffff55';
+        ctx.fillRect(-4, -9, 8, 5);
+
+        // Uniform
+        ctx.fillStyle = t.type === 'vip' ? '#ffff55' : (t.type === 'heavy' ? '#ffffff' : (t.type === 'speedster' ? '#55ff55' : '#55ffff'));
+        ctx.fillRect(-5, -4, 10, 8);
+
+        // Benen
+        ctx.fillStyle = '#ff55ff';
+        ctx.fillRect(-4, 4, 3, 6);
+        ctx.fillRect(1, 4, 3, 6);
 
         ctx.restore();
       }
 
       function drawTurret(theme) {
-        ctx.fillStyle = theme.bunkerBase;
-        ctx.fillRect(TURRET_X - 44, GROUND_Y - 22, 88, 22);
-        ctx.fillStyle = theme.bunkerInner;
-        ctx.fillRect(TURRET_X - 38, GROUND_Y - 16, 76, 16);
-
-        ctx.fillStyle = theme.dome;
-        ctx.beginPath();
-        ctx.arc(TURRET_X, GROUND_Y - 22, 18, Math.PI, 0, false);
-        ctx.fill();
-
         if (!turret.alive) return;
 
+        // Kanonloop
         ctx.save();
         ctx.translate(TURRET_X, TURRET_Y);
         ctx.rotate(turret.angle);
-
-        ctx.fillStyle = '#ffff55';
+        ctx.fillStyle = theme.turret;
         ctx.fillRect(0, -4, 30, 8);
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(26, -5, 5, 10);
-
+        ctx.fillStyle = '#ff55ff';
+        ctx.fillRect(24, -5, 6, 10);
         ctx.restore();
+
+        // Koepel
+        ctx.fillStyle = theme.turret;
+        ctx.beginPath();
+        ctx.arc(TURRET_X, TURRET_Y + 2, 16, Math.PI, 0, false);
+        ctx.fill();
+
+        // Bunker basis
+        ctx.fillStyle = theme.bunker;
+        ctx.fillRect(TURRET_X - 34, GROUND_Y - 20, 68, 20);
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(TURRET_X - 34, GROUND_Y - 20, 68, 20);
       }
 
       function draw() {
         const theme = getCurrentTheme();
 
         ctx.save();
+        if (screenShake > 0) {
+          const sx = (Math.random() - 0.5) * screenShake * 2;
+          const sy = (Math.random() - 0.5) * screenShake * 2;
+          ctx.translate(sx, sy);
+        }
         if (adminCheats.upsideDown) {
           ctx.translate(W / 2, H / 2);
           ctx.rotate(Math.PI);
@@ -2413,237 +1697,431 @@
         }
         ctx.fillRect(0, 0, W, H);
 
-        for (let i = 0; i < stars.length; i++) {
-          const s = stars[i];
-          const alpha = 0.4 + 0.6 * Math.abs(Math.sin(frameCount * 0.03 + s.blink));
-          if (theme.isRainbow) {
-            const starHue = (frameCount * 5 + i * 19) % 360;
-            ctx.fillStyle = 'hsla(' + starHue + ', 100%, 75%, ' + alpha + ')';
-          } else {
-            ctx.fillStyle = 'rgba(255, 255, 255, ' + alpha + ')';
-          }
-          ctx.fillRect(s.x, s.y, s.size, s.size);
+        if (hitFlash > 0) {
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+          ctx.fillRect(0, 0, W, H);
         }
 
-        ctx.fillStyle = theme.groundLine;
-        ctx.fillRect(0, GROUND_Y, W, 4);
-        ctx.fillStyle = theme.groundFill;
-        ctx.fillRect(0, GROUND_Y + 4, W, H - GROUND_Y - 4);
+        // Combo Timer Balkje onder de HUD
+        if (comboCount > 0 && comboTimer > 0) {
+          const barW = 180;
+          const pct = comboTimer / COMBO_MAX_TIME;
+          ctx.fillStyle = '#222233';
+          ctx.fillRect(16, 40, barW, 5);
+          ctx.fillStyle = getComboMultiplier() >= 4 ? '#ff55ff' : '#ffaa00';
+          ctx.fillRect(16, 40, barW * pct, 5);
+        }
 
-        // Zwart Gat tekenen indien actief
+        // Actieve Power-up indicator
+        if (activePowerUp.type && activePowerUp.timer > 0) {
+          ctx.font = 'bold 13px "Courier New", Courier, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#55ff55';
+          ctx.fillText('POWER-UP: ' + activePowerUp.type + ' (' + Math.ceil(activePowerUp.timer / 60) + 'S)', W / 2, 48);
+        }
+
+        // Sterren
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          if ((frameCount + Math.floor(s.blink)) % 70 < 60) {
+            ctx.fillStyle = theme.stars;
+            ctx.fillRect(s.x, s.y, s.size, s.size);
+          }
+        }
+
+        // Zwart Gat tekenen
         if (adminCheats.blackHole) {
           ctx.save();
-          ctx.translate(W / 2, 175);
-          const pulse = 24 + Math.sin(frameCount * 0.15) * 4;
-          ctx.strokeStyle = '#aa66ff';
-          ctx.lineWidth = 4;
-          ctx.beginPath();
-          ctx.arc(0, 0, pulse + 8, 0, Math.PI * 2);
-          ctx.stroke();
-
+          ctx.translate(W / 2, 230);
+          ctx.rotate(frameCount * 0.08);
           ctx.strokeStyle = '#ff55ff';
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.arc(0, 0, pulse + 16, (frameCount * 0.1) % (Math.PI * 2), (frameCount * 0.1) % (Math.PI * 2) + Math.PI * 1.3);
-          ctx.stroke();
-
+          ctx.lineWidth = 3;
+          ctx.strokeRect(-26, -26, 52, 52);
           ctx.fillStyle = '#000000';
           ctx.beginPath();
-          ctx.arc(0, 0, pulse, 0, Math.PI * 2);
+          ctx.arc(0, 0, 22, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
         }
 
-        // Bunker & Kanon tekenen
+        // Orbital Satelliet-Laser tekenen
+        if (adminCheats.orbitalLaser) {
+          ctx.fillStyle = 'rgba(255, 85, 85, 0.35)';
+          ctx.fillRect(orbitalX - 10, 0, 20, GROUND_Y);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(orbitalX - 2, 0, 4, GROUND_Y);
+        }
+
+        // UFO tekenen
+        if (adminCheats.ufoAbduction) {
+          ctx.fillStyle = 'rgba(85, 255, 85, 0.18)';
+          ctx.beginPath();
+          ctx.moveTo(ufoX - 16, 62);
+          ctx.lineTo(ufoX + 16, 62);
+          ctx.lineTo(ufoX + 42, GROUND_Y);
+          ctx.lineTo(ufoX - 42, GROUND_Y);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = '#55ff55';
+          ctx.beginPath();
+          ctx.ellipse(ufoX, 58, 28, 9, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#55ffff';
+          ctx.beginPath();
+          ctx.arc(ufoX, 53, 12, Math.PI, 0, false);
+          ctx.fill();
+        }
+
+        // Grond
+        ctx.fillStyle = theme.ground;
+        ctx.fillRect(0, GROUND_Y, W, H - GROUND_Y);
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(0, GROUND_Y + 6, W, 3);
+
+        // Energie-Schild Koepel
+        if (adminCheats.shieldDome) {
+          ctx.strokeStyle = '#55ffff';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(TURRET_X, GROUND_Y, 155, Math.PI, 0, false);
+          ctx.stroke();
+        }
+
+        // Bunker & Kanon
         drawTurret(theme);
+
+        // Mega Laserstraal
+        if (laserVisualTimer > 0) {
+          ctx.strokeStyle = '#ff5555';
+          ctx.lineWidth = 10;
+          ctx.beginPath();
+          ctx.moveTo(TURRET_X, TURRET_Y);
+          ctx.lineTo(TURRET_X + Math.cos(turret.angle) * 900, TURRET_Y + Math.sin(turret.angle) * 900);
+          ctx.stroke();
+
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 3;
+          ctx.stroke();
+        }
 
         // Vliegtuigen tekenen
         for (let i = 0; i < aircrafts.length; i++) {
           drawAircraft(aircrafts[i], theme);
         }
 
-        // Vallende parachutisten tekenen
-        for (let i = 0; i < paratroopers.length; i++) {
-          const p = paratroopers[i];
-          drawTrooper(p.x, p.y, p.hasChute, !p.hasChute, theme, p.type, p.hp);
-        }
-
-        // Gelande parachutisten of aanvalspiramide tekenen
-        if (gameState !== 'ASSAULT') {
-          for (let i = 0; i < landedLeft.length; i++) {
-            drawTrooper(landedLeft[i].x, landedLeft[i].y - 8, false, false, theme, landedLeft[i].type, 1);
-          }
-          for (let i = 0; i < landedRight.length; i++) {
-            drawTrooper(landedRight[i].x, landedRight[i].y - 8, false, false, theme, landedRight[i].type, 1);
-          }
-        } else if (assaultSquad) {
-          for (let i = 0; i < assaultSquad.troopers.length; i++) {
-            const t = assaultSquad.troopers[i];
-            drawTrooper(t.x, t.y - 8, false, false, theme, t.type, 1);
-          }
-        }
-
-        // Mega Laserstraal tekenen indien actief
-        if (laserVisualTimer > 0 && turret.alive) {
+        // Power-up Kratten tekenen
+        for (let i = 0; i < powerUpCrates.length; i++) {
+          const c = powerUpCrates[i];
           ctx.save();
-          ctx.strokeStyle = '#55ffff';
-          ctx.lineWidth = 10;
-          ctx.beginPath();
-          ctx.moveTo(TURRET_X, TURRET_Y);
-          ctx.lineTo(TURRET_X + Math.cos(turret.angle) * 1000, TURRET_Y + Math.sin(turret.angle) * 1000);
-          ctx.stroke();
-
+          ctx.translate(Math.round(c.x), Math.round(c.y));
           ctx.strokeStyle = '#ffffff';
-          ctx.lineWidth = 4;
-          ctx.stroke();
-          ctx.restore();
-        }
-
-        // Energie-Schild Koepel tekenen indien actief
-        if (adminCheats.shieldDome) {
-          ctx.save();
-          const pulseAlpha = 0.25 + 0.12 * Math.sin(frameCount * 0.12);
-          ctx.fillStyle = 'rgba(85, 255, 255, ' + pulseAlpha + ')';
-          ctx.strokeStyle = '#55ffff';
-          ctx.lineWidth = 3;
+          ctx.lineWidth = 1;
           ctx.beginPath();
-          ctx.arc(TURRET_X, GROUND_Y, 135, Math.PI, 0, false);
-          ctx.closePath();
-          ctx.fill();
+          ctx.moveTo(-12, -16);
+          ctx.lineTo(-8, -6);
+          ctx.moveTo(12, -16);
+          ctx.lineTo(8, -6);
           ctx.stroke();
-          ctx.restore();
-        }
 
-        // Orbital Satelliet-Laser tekenen indien actief
-        if (adminCheats.orbitalLaser) {
-          ctx.save();
-          ctx.fillStyle = 'rgba(255, 85, 85, 0.28)';
-          ctx.fillRect(orbitalX - 18, 0, 36, GROUND_Y);
-          ctx.fillStyle = '#ff5555';
-          ctx.fillRect(orbitalX - 6, 0, 12, GROUND_Y);
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(orbitalX - 2, 0, 4, GROUND_Y);
-          ctx.restore();
-        }
-
-        // UFO Ontvoeringstraal tekenen indien actief
-        if (adminCheats.ufoAbduction) {
-          ctx.save();
-          ctx.fillStyle = 'rgba(85, 255, 85, 0.22)';
-          ctx.beginPath();
-          ctx.moveTo(ufoX - 22, 68);
-          ctx.lineTo(ufoX + 22, 68);
-          ctx.lineTo(ufoX + 55, GROUND_Y);
-          ctx.lineTo(ufoX - 55, GROUND_Y);
-          ctx.closePath();
-          ctx.fill();
-
-          // Schotel
           ctx.fillStyle = '#55ff55';
           ctx.beginPath();
-          ctx.ellipse(ufoX, 62, 38, 11, 0, 0, Math.PI * 2);
+          ctx.arc(0, -16, 13, Math.PI, 0, false);
           ctx.fill();
-          ctx.fillStyle = '#55ffff';
-          ctx.beginPath();
-          ctx.arc(ufoX, 56, 16, Math.PI, 0, false);
-          ctx.fill();
-          ctx.restore();
-        }
 
-        // Meteoren tekenen indien actief
-        for (let i = 0; i < meteors.length; i++) {
-          const m = meteors[i];
-          ctx.save();
-          ctx.strokeStyle = '#ff8833';
-          ctx.lineWidth = m.size;
-          ctx.beginPath();
-          ctx.moveTo(m.x, m.y);
-          ctx.lineTo(m.x - m.vx * 5, m.y - m.vy * 5);
-          ctx.stroke();
-
-          ctx.fillStyle = '#ffff55';
-          ctx.beginPath();
-          ctx.arc(m.x, m.y, m.size * 0.7, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-
-        // Bliksemschichten tekenen indien actief
-        for (let i = 0; i < lightningBolts.length; i++) {
-          const lb = lightningBolts[i];
-          ctx.save();
-          ctx.strokeStyle = '#ffff55';
-          ctx.lineWidth = 4;
-          ctx.beginPath();
-          let lx = lb.targetX + (Math.random() - 0.5) * 40;
-          let ly = 0;
-          ctx.moveTo(lx, ly);
-          const steps = 6;
-          for (let s = 1; s <= steps; s++) {
-            const t = s / steps;
-            lx = lb.targetX + (s === steps ? 0 : (Math.random() - 0.5) * 36);
-            ly = lb.targetY * t;
-            ctx.lineTo(lx, ly);
-          }
-          ctx.stroke();
-
-          ctx.strokeStyle = '#ffffff';
+          ctx.fillStyle = (Math.floor(frameCount / 6) % 2 === 0) ? '#ffff55' : '#55ffff';
+          ctx.fillRect(-10, -8, 20, 16);
+          ctx.strokeStyle = '#000000';
           ctx.lineWidth = 2;
-          ctx.stroke();
+          ctx.strokeRect(-10, -8, 20, 16);
+          ctx.fillStyle = '#000000';
+          ctx.font = 'bold 11px "Courier New", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('?', 0, 4);
           ctx.restore();
         }
 
-        ctx.fillStyle = '#ffff55';
+        // Vallende parachutisten tekenen
+        for (let i = 0; i < paratroopers.length; i++) {
+          drawTrooper(paratroopers[i], false);
+        }
+
+        // Gelande parachutisten tekenen
+        for (let i = 0; i < landedLeft.length; i++) {
+          drawTrooper(landedLeft[i], true);
+        }
+        for (let i = 0; i < landedRight.length; i++) {
+          drawTrooper(landedRight[i], true);
+        }
+
+        // Kogels tekenen
         for (let i = 0; i < bullets.length; i++) {
           const b = bullets[i];
-          const bRad = b.radius || 3;
-          if (bRad > 3) {
-            ctx.fillStyle = (frameCount % 4 < 2) ? '#ff55ff' : '#ffff55';
-          } else {
-            ctx.fillStyle = '#ffff55';
-          }
-          ctx.beginPath();
-          ctx.arc(b.x, b.y, bRad, 0, Math.PI * 2);
-          ctx.fill();
+          const r = b.radius || 3;
+          ctx.fillStyle = adminCheats.homingMissiles ? '#ff5555' : '#ffff55';
+          ctx.fillRect(Math.round(b.x - r), Math.round(b.y - r), r * 2, r * 2);
         }
 
+        // Partikels tekenen
         for (let i = 0; i < particles.length; i++) {
           const pt = particles[i];
           ctx.fillStyle = pt.color;
-          ctx.fillRect(pt.x, pt.y, pt.size, pt.size);
+          ctx.fillRect(Math.round(pt.x), Math.round(pt.y), pt.size, pt.size);
         }
 
+        // Zwevende teksten tekenen
         ctx.font = 'bold 14px "Courier New", Courier, monospace';
         ctx.textAlign = 'center';
         for (let i = 0; i < floatingTexts.length; i++) {
           const ft = floatingTexts[i];
           ctx.fillStyle = ft.color;
-          ctx.fillText(ft.text, ft.x, ft.y);
-        }
-
-        if (isPaused) {
-          ctx.save();
-          ctx.fillStyle = 'rgba(3, 3, 14, 0.72)';
-          ctx.fillRect(0, 0, W, H);
-
-          ctx.font = 'bold 42px "Courier New", Courier, monospace';
-          ctx.textAlign = 'center';
-          ctx.fillStyle = '#55ffff';
-          ctx.fillText('GEPAUZEERD', W / 2 + 3, H / 2 - 12 + 3);
-          ctx.fillStyle = '#ff55ff';
-          ctx.fillText('GEPAUZEERD', W / 2, H / 2 - 12);
-
-          ctx.font = 'bold 16px "Courier New", Courier, monospace';
-          ctx.fillStyle = '#ffff55';
-          ctx.fillText('KLIK OP HERVAT OF DRUK OP [P]', W / 2, H / 2 + 28);
-          ctx.restore();
+          ctx.fillText(ft.text, Math.round(ft.x), Math.round(ft.y));
         }
 
         ctx.restore();
+
+        // Pauze overlay op canvas
+        if (isPaused) {
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.65)';
+          ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = '#ffff55';
+          ctx.font = 'bold 42px "Courier New", Courier, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('GEPAUZEERD', W / 2, H / 2 - 10);
+          ctx.fillStyle = '#55ffff';
+          ctx.font = 'bold 16px "Courier New", Courier, monospace';
+          ctx.fillText('KLIK OP HERVAT OF DRUK OP P', W / 2, H / 2 + 24);
+        }
       }
 
       // ==========================================
-      // 8. HOOFDLUS STARTEN
+      // 8. ADMIN ABUSE MENU LOGICA
+      // ==========================================
+      const adminScrollBody = document.getElementById('admin-scroll-body');
+      document.getElementById('adm-scroll-up').addEventListener('click', function () {
+        adminScrollBody.scrollBy({ top: -150, behavior: 'smooth' });
+      });
+      document.getElementById('adm-scroll-down').addEventListener('click', function () {
+        adminScrollBody.scrollBy({ top: 150, behavior: 'smooth' });
+      });
+
+      function bindToggle(btnId, key, label) {
+        const btn = document.getElementById(btnId);
+        btn.addEventListener('click', function () {
+          adminCheats[key] = !adminCheats[key];
+          btn.textContent = label + ': ' + (adminCheats[key] ? 'AAN' : 'UIT');
+          btn.classList.toggle('active', adminCheats[key]);
+        });
+      }
+
+      bindToggle('adm-god', 'godMode', 'GOD MODE (ONSTERFELIJK)');
+      bindToggle('adm-rapid', 'rapidFire', 'SPREIDSCHOT & RAPID');
+      bindToggle('adm-autoaim', 'autoAim', 'AUTO-AIM AIMBOT');
+      bindToggle('adm-bigbullets', 'bigBullets', 'REUZEN KOGELS');
+      bindToggle('adm-laser', 'laserBeam', 'MEGA LASERSTRAAL');
+      bindToggle('adm-homing', 'homingMissiles', 'ZOEKENDE RAKETTEN');
+      bindToggle('adm-ricochet', 'ricochetBullets', 'STUITERKOGELS (5X)');
+      bindToggle('adm-shield', 'shieldDome', 'ENERGIE-SCHILD KOEPEL');
+      bindToggle('adm-magnet', 'magnetTurret', 'BUNKER SUPER-MAGNEET');
+      bindToggle('adm-double', 'doublePoints', '2X DUBBELE PUNTEN');
+      bindToggle('adm-orbital', 'orbitalLaser', 'ORBITAL SATELLIET-LASER');
+      bindToggle('adm-ufo', 'ufoAbduction', 'UFO ONTVOERINGSTRAAL');
+      bindToggle('adm-blackhole', 'blackHole', 'ZWART GAT IN DE LUCHT');
+      bindToggle('adm-giant', 'giantTroops', 'REUZEN-PARACHUTISTEN (2X)');
+      bindToggle('adm-mini', 'miniTroops', 'MINI-PARACHUTISTEN (0.5X)');
+      bindToggle('adm-slowmo', 'slowMo', 'SLOW-MOTION MATRIX');
+      bindToggle('adm-fastmo', 'fastMo', 'TURBO HYPER-SNELHEID (2.5X)');
+      bindToggle('adm-freeze', 'freezeEnemies', 'BEVRIES ALLE VIJANDEN');
+      bindToggle('adm-wind', 'windStorm', 'TORNADO-WINDSTORM');
+      bindToggle('adm-upside', 'upsideDown', 'OMGEKEERDE WERELD (180°)');
+      bindToggle('adm-disco', 'discoMode', 'DISCO STROBOSCOOP');
+
+      document.getElementById('adm-nova').addEventListener('click', function () {
+        if (gameState !== 'PLAYING') startGame();
+        for (let i = 0; i < 36; i++) {
+          const ang = -Math.PI + (Math.PI * i) / 35;
+          bullets.push({
+            x: TURRET_X + Math.cos(ang) * 28,
+            y: TURRET_Y + Math.sin(ang) * 28,
+            vx: Math.cos(ang) * 11,
+            vy: Math.sin(ang) * 11,
+            radius: 5,
+            hasHit: false
+          });
+        }
+        playSound('shoot');
+      });
+
+      document.getElementById('adm-points').addEventListener('click', function () {
+        addScore(5000, TURRET_X, TURRET_Y - 50, '#55ff55');
+      });
+
+      document.getElementById('adm-wave').addEventListener('click', function () {
+        wave++;
+        waveEl.textContent = wave;
+        floatingTexts.push({ x: W / 2, y: 130, text: 'ADMIN GOLF ' + wave + '!', color: '#55ff55', life: 70, vy: -0.5 });
+      });
+
+      document.getElementById('adm-crate').addEventListener('click', function () {
+        if (gameState !== 'PLAYING') startGame();
+        spawnPowerUpCrate();
+      });
+
+      document.getElementById('adm-troll').addEventListener('click', function () {
+        addScore(-1000, TURRET_X, TURRET_Y - 50, '#ff5555');
+      });
+
+      document.getElementById('adm-nuke').addEventListener('click', function () {
+        let totalPts = 0;
+        aircrafts.forEach(function (a) {
+          createExplosion(a.x, a.y, ['#ff5555', '#ffff55', '#ffffff'], 24, 10);
+          totalPts += (a.points || 25);
+        });
+        paratroopers.forEach(function (p) {
+          createExplosion(p.x, p.y, ['#ff5555', '#ffff55'], 18, 10);
+          totalPts += (p.points || 25);
+        });
+        aircrafts = [];
+        paratroopers = [];
+        landedLeft = [];
+        landedRight = [];
+        playSound('explosion');
+        addScore(totalPts + 250, W / 2, H / 2, '#ff5555');
+      });
+
+      document.getElementById('adm-pinball').addEventListener('click', function () {
+        pinballBumperTimer = 360;
+        paratroopers.forEach(function (p) {
+          const ang = Math.random() * Math.PI * 2;
+          p.pinballVx = Math.cos(ang) * 6;
+          p.pinballVy = Math.sin(ang) * 6;
+        });
+        floatingTexts.push({ x: W / 2, y: 150, text: 'PINBALL STUITER-CHAOS!', color: '#55ff55', life: 80, vy: -0.5 });
+      });
+
+      document.getElementById('adm-meteor').addEventListener('click', function () {
+        for (let m = 0; m < 10; m++) {
+          const mx = 60 + Math.random() * (W - 120);
+          const my = 80 + Math.random() * (GROUND_Y - 120);
+          createExplosion(mx, my, ['#ff5555', '#ffff55', '#ffffff'], 22, 8);
+        }
+        playSound('explosion');
+        addScore(300, W / 2, 180, '#ff5555');
+      });
+
+      document.getElementById('adm-lightning').addEventListener('click', function () {
+        paratroopers.forEach(function (p) {
+          createExplosion(p.x, p.y, ['#55ffff', '#ffffff', '#ffff55'], 16);
+          addScore(p.points || 25, p.x, p.y, '#55ffff');
+        });
+        paratroopers = [];
+        playSound('explosion');
+      });
+
+      document.getElementById('adm-popchutes').addEventListener('click', function () {
+        paratroopers.forEach(function (p) {
+          if (p.hasChute) {
+            p.hasChute = false;
+            p.fallSpeed = 2.0;
+            createExplosion(p.x, p.y - 16, ['#ffffff', '#55ffff'], 10);
+            addScore(15, p.x, p.y - 20, '#ffff55');
+          }
+        });
+        playSound('chute');
+      });
+
+      document.getElementById('adm-clone').addEventListener('click', function () {
+        const clones = [];
+        paratroopers.forEach(function (p) {
+          clones.push({
+            x: Math.min(W - 25, p.x + 28),
+            y: p.y,
+            fallSpeed: p.fallSpeed,
+            hasChute: p.hasChute,
+            type: p.type,
+            hp: p.hp,
+            points: p.points
+          });
+        });
+        paratroopers = paratroopers.concat(clones);
+      });
+
+      document.getElementById('adm-clearground').addEventListener('click', function () {
+        landedLeft = [];
+        landedRight = [];
+        floatingTexts.push({ x: TURRET_X, y: GROUND_Y - 40, text: 'GROND SCHOONGEVEEGD!', color: '#55ff55', life: 60, vy: -0.6 });
+      });
+
+      document.getElementById('adm-mega').addEventListener('click', function () {
+        if (gameState !== 'PLAYING') startGame();
+        spawnMegaAircraft();
+      });
+
+      document.getElementById('adm-megafleet').addEventListener('click', function () {
+        if (gameState !== 'PLAYING') startGame();
+        for (let i = 0; i < 4; i++) {
+          aircrafts.push({
+            x: i % 2 === 0 ? -70 - i * 60 : W + 70 + i * 60,
+            y: 60 + i * 32,
+            vx: i % 2 === 0 ? 2.8 : -2.8,
+            type: 'mega',
+            isMega: true,
+            points: 100,
+            hasDropped: false
+          });
+        }
+      });
+
+      document.getElementById('adm-airraid').addEventListener('click', function () {
+        if (gameState !== 'PLAYING') startGame();
+        for (let i = 0; i < 6; i++) {
+          spawnAircraft();
+        }
+      });
+
+      document.getElementById('adm-trooprain').addEventListener('click', function () {
+        if (gameState !== 'PLAYING') startGame();
+        for (let i = 0; i < 12; i++) {
+          spawnParatrooper(50 + Math.random() * (W - 100), 30 + Math.random() * 80);
+        }
+      });
+
+      document.getElementById('adm-heavyrain').addEventListener('click', function () {
+        if (gameState !== 'PLAYING') startGame();
+        for (let i = 0; i < 8; i++) {
+          spawnParatrooper(60 + Math.random() * (W - 120), 40 + Math.random() * 70, 'heavy');
+        }
+      });
+
+      document.getElementById('adm-fireworks').addEventListener('click', function () {
+        for (let f = 0; f < 6; f++) {
+          createExplosion(
+            100 + Math.random() * (W - 200),
+            80 + Math.random() * 250,
+            ['#ff55ff', '#ffff55', '#55ff55', '#55ffff', '#ff5555'],
+            30,
+            5
+          );
+        }
+        playSound('explosion');
+      });
+
+      document.getElementById('adm-random').addEventListener('click', function () {
+        const actions = ['adm-nova', 'adm-pinball', 'adm-meteor', 'adm-lightning', 'adm-megafleet', 'adm-fireworks', 'adm-crate'];
+        const pick = actions[Math.floor(Math.random() * actions.length)];
+        document.getElementById(pick).click();
+      });
+
+      document.getElementById('adm-meltdown').addEventListener('click', function () {
+        if (gameState !== 'PLAYING') startGame();
+        document.getElementById('adm-nova').click();
+        document.getElementById('adm-megafleet').click();
+        document.getElementById('adm-meteor').click();
+        document.getElementById('adm-fireworks').click();
+      });
+
+      // ==========================================
+      // 9. HOOFDLUS (GAME LOOP)
       // ==========================================
       function gameLoop() {
         update();
@@ -2651,9 +2129,7 @@
         requestAnimationFrame(gameLoop);
       }
 
-      window.onload = function () {
-        requestAnimationFrame(gameLoop);
-      };
+      gameLoop();
     })();
   </script>
 </body>
