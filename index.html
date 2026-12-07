@@ -93,7 +93,8 @@
 
     #sound-btn,
     #pause-btn,
-    #shop-btn {
+    #shop-btn,
+    #lb-btn {
       pointer-events: auto;
       background: #000000;
       color: #55ffff;
@@ -110,6 +111,11 @@
       border-color: #ffff55;
     }
 
+    #lb-btn {
+      color: #ff55ff;
+      border-color: #ff55ff;
+    }
+
     #sound-btn:hover,
     #pause-btn:hover {
       background: #55ffff;
@@ -118,6 +124,11 @@
 
     #shop-btn:hover {
       background: #ffff55;
+      color: #000000;
+    }
+
+    #lb-btn:hover {
+      background: #ff55ff;
       color: #000000;
     }
 
@@ -290,6 +301,138 @@
 
     #shop-close-btn:hover {
       background: #ffff55;
+    }
+
+    /* Wereldwijd Top 10 Leaderboard Modal */
+    #lb-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 0, 15, 0.94);
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 13;
+    }
+
+    #lb-overlay.open {
+      display: flex;
+    }
+
+    .lb-box {
+      width: 94%;
+      max-width: 560px;
+      border: 3px solid #ff55ff;
+      background: #11041a;
+      box-shadow: 0 0 25px rgba(255, 85, 255, 0.4);
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lb-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px dashed #55ffff;
+      padding-bottom: 8px;
+    }
+
+    .lb-title {
+      font-size: 22px;
+      font-weight: bold;
+      color: #ff55ff;
+      letter-spacing: 2px;
+      text-shadow: 2px 2px 0 #55ffff;
+    }
+
+    .lb-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .lb-table th {
+      text-align: left;
+      color: #55ffff;
+      border-bottom: 1px solid #55ffff;
+      padding: 6px 8px;
+      font-size: 12px;
+    }
+
+    .lb-table td {
+      padding: 6px 8px;
+      border-bottom: 1px dashed rgba(85, 255, 255, 0.25);
+    }
+
+    .lb-row-top1 { color: #ffff55; font-weight: bold; }
+    .lb-row-top2 { color: #55ffff; font-weight: bold; }
+    .lb-row-top3 { color: #ff55ff; font-weight: bold; }
+    .lb-row-me { background: rgba(85, 255, 85, 0.14); }
+
+    #lb-close-btn {
+      align-self: center;
+      background: #55ffff;
+      color: #000000;
+      border: 2px solid #ffffff;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 14px;
+      font-weight: bold;
+      padding: 8px 22px;
+      cursor: pointer;
+      letter-spacing: 2px;
+      box-shadow: 3px 3px 0 #ff55ff;
+    }
+
+    #lb-close-btn:hover {
+      background: #ffff55;
+    }
+
+    .name-entry-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+      background: rgba(17, 4, 26, 0.95);
+      border: 2px solid #55ffff;
+      padding: 10px 18px;
+    }
+
+    .name-entry-label {
+      font-size: 13px;
+      font-weight: bold;
+      color: #55ffff;
+      letter-spacing: 1px;
+    }
+
+    #player-name-input {
+      background: #000000;
+      color: #ffff55;
+      border: 2px solid #ff55ff;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 6px 12px;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      width: 240px;
+      outline: none;
+    }
+
+    #player-name-input:focus {
+      border-color: #55ff55;
+      box-shadow: 0 0 10px rgba(85, 255, 85, 0.5);
+    }
+
+    #name-error-msg {
+      color: #ff5555;
+      font-size: 12px;
+      font-weight: bold;
+      min-height: 15px;
     }
 
     #overlay {
@@ -517,6 +660,7 @@
         </div>
         <div class="hud-group">
           <div>GOLF: <span id="wave" class="wave-val">1</span></div>
+          <button id="lb-btn" type="button">TOP 10</button>
           <button id="shop-btn" type="button">SHOP [B]</button>
           <button id="pause-btn" type="button">PAUZE</button>
           <button id="sound-btn" type="button">GELUID: AAN</button>
@@ -525,6 +669,27 @@
 
       <canvas id="gameCanvas" width="800" height="600"></canvas>
       <div class="crt-overlay"></div>
+
+      <div id="lb-overlay">
+        <div class="lb-box">
+          <div class="lb-header">
+            <div class="lb-title">WERELDWIJDE TOP 10</div>
+            <div style="font-size:12px; color:#55ff55;">LIVE HIGHSCORES</div>
+          </div>
+          <table class="lb-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>SPELER</th>
+                <th>GOLF</th>
+                <th style="text-align:right;">SCORE</th>
+              </tr>
+            </thead>
+            <tbody id="lb-tbody"></tbody>
+          </table>
+          <button id="lb-close-btn" type="button">SLUIT TOP 10</button>
+        </div>
+      </div>
 
       <div id="shop-overlay">
         <div class="shop-box">
@@ -545,20 +710,24 @@
       <div id="overlay">
         <h1 id="overlay-title">PARATROOPER</h1>
         <p id="overlay-subtitle" class="subtitle">VERDEDIG JE BASIS TEGEN LANDENDE PARACHUTISTEN!</p>
-        
-        <div class="legend">
-          <div><span class="cyan">HELIKOPTER / JET:</span> +25 PT &amp; COINS (MEGA: +100 PT)</div>
-          <div><span class="yellow">PARACHUTE KAPOT:</span> +15 PT (+10 PT BIJ VAL)</div>
-          <div><span class="magenta">SOLDAAT / SPEEDSTER:</span> +25 / +40 PT | <span class="cyan">HEAVY / VIP:</span> +50 / +75 PT</div>
-          <div><span class="yellow">COMBO STREAK:</span> RAAK ZONDER TE MISSEN = TOT <span class="magenta">5X MULTIPLIER</span> + FEVER!</div>
-          <div><span class="cyan">UPGRADE SHOP [B]:</span> SPAAR <span class="yellow">COINS</span> VOOR SNELVUUR, DUBBEL KANON &amp; PANTSER!</div>
-          <div><span class="red">GEVAAR:</span> <span id="legend-max-landed">4</span> GELAND AAN 1 KANT = AANVAL!</div>
-          <div style="margin-top:8px; color:#55ff55;">MUIS = RICHTEN &amp; KLIKKEN | PIJLTJES / A-D + SPATIE | B = SHOP</div>
+
+        <div class="name-entry-box">
+          <label for="player-name-input" class="name-entry-label">VUL JE SPELERSNAAM IN VOOR DE WERELD TOP 10:</label>
+          <input id="player-name-input" type="text" maxlength="14" placeholder="JOUW NAAM..." autocomplete="off" />
+          <div id="name-error-msg"></div>
         </div>
 
-        <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center;">
+        <div class="legend" style="margin-bottom:14px; padding:10px 16px;">
+          <div><span class="cyan">HELIKOPTER / JET:</span> +25 PT &amp; COINS (MEGA: +100 PT) | <span class="yellow">PARACHUTE:</span> +15 PT</div>
+          <div><span class="magenta">SOLDAAT / SPEEDSTER / HEAVY / VIP:</span> +25 / +40 / +50 / +75 PT</div>
+          <div><span class="yellow">COMBO STREAK:</span> TOT <span class="magenta">5X MULTIPLIER</span> + FEVER | <span class="red">GEVAAR:</span> <span id="legend-max-landed">4</span> GELAND = AANVAL!</div>
+          <div style="margin-top:4px; color:#55ff55;">MUIS = RICHTEN &amp; KLIKKEN | PIJLTJES / A-D + SPATIE | B = SHOP</div>
+        </div>
+
+        <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
           <button id="start-btn" type="button">START SPEL</button>
-          <button id="menu-shop-btn" type="button" style="background:#ffff55; color:#000000; border:3px solid #ffffff; font-family:'Courier New',monospace; font-size:18px; font-weight:bold; padding:12px 22px; cursor:pointer; letter-spacing:2px; box-shadow:4px 4px 0 #ff55ff;">UPGRADE SHOP</button>
+          <button id="menu-lb-btn" type="button" style="background:#ff55ff; color:#000000; border:3px solid #ffffff; font-family:'Courier New',monospace; font-size:18px; font-weight:bold; padding:12px 20px; cursor:pointer; letter-spacing:2px; box-shadow:4px 4px 0 #55ffff;">TOP 10 WERELD</button>
+          <button id="menu-shop-btn" type="button" style="background:#ffff55; color:#000000; border:3px solid #ffffff; font-family:'Courier New',monospace; font-size:18px; font-weight:bold; padding:12px 20px; cursor:pointer; letter-spacing:2px; box-shadow:4px 4px 0 #ff55ff;">UPGRADE SHOP</button>
         </div>
       </div>
     </div>
@@ -626,8 +795,12 @@
     </aside>
   </div>
 
-  <script>
-    (function () {
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    (async function () {
       const canvas = document.getElementById('gameCanvas');
       const ctx = canvas.getContext('2d');
 
@@ -641,9 +814,16 @@
       const overlaySubtitle = document.getElementById('overlay-subtitle');
       const startBtn = document.getElementById('start-btn');
       const menuShopBtn = document.getElementById('menu-shop-btn');
+      const menuLbBtn = document.getElementById('menu-lb-btn');
       const soundBtn = document.getElementById('sound-btn');
       const pauseBtn = document.getElementById('pause-btn');
       const shopBtn = document.getElementById('shop-btn');
+      const lbBtn = document.getElementById('lb-btn');
+      const lbOverlay = document.getElementById('lb-overlay');
+      const lbTbody = document.getElementById('lb-tbody');
+      const lbCloseBtn = document.getElementById('lb-close-btn');
+      const playerNameInput = document.getElementById('player-name-input');
+      const nameErrorMsg = document.getElementById('name-error-msg');
       const shopOverlay = document.getElementById('shop-overlay');
       const shopGrid = document.getElementById('shop-grid');
       const shopCoinsVal = document.getElementById('shop-coins-val');
@@ -798,144 +978,154 @@
           id: 'fireRate',
           tab: 'weapons',
           name: 'TURBO LAADSYSTEEM',
-          desc: 'Verhoogt je vuursnelheid permanent (tot Lvl 10!).',
-          maxLvl: 10,
-          baseCost: 50,
-          costMult: 1.65
+          desc: 'Verhoogt de vuursnelheid van je kanon met +15% per level.',
+          baseCost: 85,
+          costMult: 1.55,
+          maxLvl: 10
         },
         {
           id: 'bulletSpeed',
           tab: 'weapons',
           name: 'HYPER-KOGELS',
-          desc: 'Kogels vliegen sneller en raken sneller doel (tot Lvl 10!).',
-          maxLvl: 10,
-          baseCost: 45,
-          costMult: 1.6
+          desc: 'Kogels vliegen sneller zodat je makkelijker jets en VIPs raakt.',
+          baseCost: 80,
+          costMult: 1.5,
+          maxLvl: 10
         },
         {
           id: 'multiBarrel',
           tab: 'weapons',
           name: 'EXTRA LOOP',
-          desc: 'Lvl 1: Dubbel | Lvl 2: 3-Way | Lvl 3: 4-Way | Lvl 4: 5-Way!',
-          maxLvl: 4,
-          baseCost: 200,
-          costMult: 2.35
+          desc: 'Lvl 1: Dubbel schot. Lvl 2: 3-Way. Lvl 3: 4-Way. Lvl 4: 5-Way spreidschot!',
+          baseCost: 220,
+          costMult: 2.35,
+          maxLvl: 4
         },
         {
           id: 'piercingRounds',
           tab: 'weapons',
           name: 'DOORBORENDE KOGELS',
-          desc: 'Kogels vliegen dwars door doelen heen (+1 per lvl, tot Lvl 5).',
-          maxLvl: 5,
-          baseCost: 140,
-          costMult: 1.95
+          desc: 'Kogels vliegen dwars door doelen heen (+1 extra doelwit per level).',
+          baseCost: 175,
+          costMult: 2.1,
+          maxLvl: 3
         },
         {
           id: 'heavyCaliber',
           tab: 'weapons',
           name: 'ZWAAR KALIBER',
-          desc: 'Vergroot de kogelradius voor makkelijkere treffers (tot Lvl 5).',
-          maxLvl: 5,
-          baseCost: 95,
-          costMult: 1.75
+          desc: 'Grotere kogels met bredere inslag-radius (+25% per level).',
+          baseCost: 120,
+          costMult: 1.75,
+          maxLvl: 4
         },
         {
           id: 'freeAmmo',
           tab: 'weapons',
           name: 'GRATIS MUNITIE',
-          desc: 'Lvl 1: Geen schot-aftrek | Lvl 2: +1 Bonus Score per schot!',
-          maxLvl: 2,
-          baseCost: 160,
-          costMult: 2.5
+          desc: 'Lvl 1: Geen -1 score per schot. Lvl 2: +1 bonusscore per schot!',
+          baseCost: 190,
+          costMult: 2.6,
+          maxLvl: 2
         },
         {
           id: 'bunkerArmor',
           tab: 'defense',
           name: 'BUNKER VERSTERKING',
-          desc: 'Verhoogt max gelande vijanden per kant (+1 per lvl, tot +6).',
-          maxLvl: 6,
-          baseCost: 110,
-          costMult: 1.85
+          desc: 'Verhoogt max. gelande vijanden per kant met +1 (standaard 4).',
+          baseCost: 140,
+          costMult: 1.85,
+          maxLvl: 6
         },
         {
           id: 'teslaDefense',
           tab: 'defense',
           name: 'TESLA BUNKER-SCHOK',
-          desc: 'Bliksemt regelmatig automatisch een parachutist uit de lucht (Lvl 5).',
-          maxLvl: 5,
-          baseCost: 150,
-          costMult: 1.9
+          desc: 'Bliksemt automatisch elke paar seconden een vijand uit de lucht.',
+          baseCost: 210,
+          costMult: 2.15,
+          maxLvl: 4
         },
         {
           id: 'comboSaver',
           tab: 'defense',
           name: 'COMBO STABILISATOR',
-          desc: 'Houdt je combo-multiplier 30% langer vast per level (tot Lvl 5).',
-          maxLvl: 5,
-          baseCost: 85,
-          costMult: 1.75
+          desc: 'Houdt je combo-multiplier +30% langer vast per level.',
+          baseCost: 110,
+          costMult: 1.65,
+          maxLvl: 4
         },
         {
           id: 'coinGreed',
           tab: 'defense',
           name: 'GOUDMAGNEET',
-          desc: 'Verdien +25% extra Coins per level (tot +250%!).',
-          maxLvl: 10,
-          baseCost: 90,
-          costMult: 1.65
+          desc: 'Verdien +25% extra Coins bij elke beloning per level.',
+          baseCost: 100,
+          costMult: 1.6,
+          maxLvl: 10
         },
         {
           id: 'instantClear',
           tab: 'consumables',
           name: 'NOOD-EVACUATIE',
-          desc: 'Veegt direct alle gelande vijanden naast je bunker weg.',
-          isConsumable: true,
-          cost: 65
+          desc: 'Directe inzet: verwijdert alle al gelande soldaten rond je bunker!',
+          baseCost: 90,
+          isConsumable: true
         },
         {
-          id: 'instantNuke',
+          id: 'instantBomb',
           tab: 'consumables',
           name: 'TACTISCHE AIRSTRIKE',
-          desc: 'Vernietigt direct alle vliegtuigen en parachutisten in de lucht.',
-          isConsumable: true,
-          cost: 90
+          desc: 'Directe inzet: blaast direct alle vliegtuigen en parachutisten op!',
+          baseCost: 130,
+          isConsumable: true
         },
         {
           id: 'instantCrate',
           tab: 'consumables',
           name: 'SUPPLY DROP KRAT',
-          desc: 'Dropt direct een Power-Up krat (?) boven het speelveld.',
-          isConsumable: true,
-          cost: 50
+          desc: 'Directe inzet: dropt direct een extra Power-Up krat uit de lucht.',
+          baseCost: 65,
+          isConsumable: true
         },
         {
           id: 'instantFever',
           tab: 'consumables',
           name: 'OVERDRIVE FEVER (10S)',
-          desc: 'Geeft je direct 10 seconden lang 3-Way spreidschot!',
-          isConsumable: true,
-          cost: 75
+          desc: 'Directe inzet: 10 seconden lang 3-Way spreidschot geactiveerd!',
+          baseCost: 110,
+          isConsumable: true
         }
       ];
-
-      try {
-        highScore = parseInt(localStorage.getItem('paratrooper_hi') || '0', 10) || 0;
-        coins = parseInt(localStorage.getItem('paratrooper_coins') || '0', 10) || 0;
-        const savedUpgrades = JSON.parse(localStorage.getItem('paratrooper_upgrades') || 'null');
-        if (savedUpgrades && typeof savedUpgrades === 'object') {
-          upgrades = Object.assign(upgrades, savedUpgrades);
-        }
-      } catch (e) {
-        highScore = 0;
-      }
-      highScoreEl.textContent = formatScore(highScore);
 
       function saveProgress() {
         try {
           localStorage.setItem('paratrooper_coins', String(coins));
           localStorage.setItem('paratrooper_upgrades', JSON.stringify(upgrades));
-        } catch (e) {
-          // Negeer opslagfouten
+        } catch (e) {}
+      }
+
+      function updateCoinsUI() {
+        coinsEl.textContent = coins;
+        shopCoinsVal.textContent = coins;
+        legendMaxLandedEl.textContent = getMaxLandedLimit();
+      }
+
+      function addCoins(amount, x, y) {
+        const bonusMult = 1 + (upgrades.coinGreed || 0) * 0.25;
+        const gained = Math.max(1, Math.round(amount * bonusMult));
+        coins += gained;
+        updateCoinsUI();
+        saveProgress();
+        if (x !== undefined && y !== undefined) {
+          floatingTexts.push({
+            x: x,
+            y: y + 14,
+            text: '+' + gained + ' COINS',
+            color: '#55ff55',
+            life: 44,
+            vy: -0.65
+          });
         }
       }
 
@@ -943,57 +1133,27 @@
         return 4 + (upgrades.bunkerArmor || 0);
       }
 
-      function updateCoinsUI() {
-        coinsEl.textContent = String(coins);
-        shopCoinsVal.textContent = String(coins);
-        if (legendMaxLandedEl) {
-          legendMaxLandedEl.textContent = String(getMaxLandedLimit());
-        }
-      }
-
-      function addCoins(amount, x, y) {
-        if (amount <= 0) return;
-        const bonusMult = 1 + (upgrades.coinGreed || 0) * 0.25;
-        const earned = Math.max(1, Math.round(amount * bonusMult));
-        coins += earned;
-        updateCoinsUI();
-        saveProgress();
-        if (x !== undefined && y !== undefined) {
-          floatingTexts.push({
-            x: x,
-            y: y + 14,
-            text: '+' + earned + ' COIN' + (earned > 1 ? 'S' : ''),
-            color: '#ffff55',
-            life: 44,
-            vy: -0.65
-          });
-        }
-      }
-
       function getItemCost(item) {
-        if (item.isConsumable) return item.cost;
+        if (item.isConsumable) return item.baseCost;
         const lvl = upgrades[item.id] || 0;
         return Math.round(item.baseCost * Math.pow(item.costMult, lvl));
       }
 
       function useConsumable(item) {
-        if (gameState !== 'PLAYING') {
-          startGame();
-        }
         initAudio();
         playSound('powerup');
         if (item.id === 'instantClear') {
           landedLeft = [];
           landedRight = [];
-          floatingTexts.push({ x: TURRET_X, y: GROUND_Y - 40, text: 'NOOD-EVACUATIE UITGEVOERD!', color: '#55ff55', life: 70, vy: -0.6 });
-        } else if (item.id === 'instantNuke') {
+          floatingTexts.push({ x: TURRET_X, y: GROUND_Y - 40, text: 'NOOD-EVACUATIE!', color: '#55ff55', life: 65, vy: -0.6 });
+        } else if (item.id === 'instantBomb') {
           let pts = 100;
           aircrafts.forEach(function (a) {
-            createExplosion(a.x, a.y, ['#ff5555', '#ffff55', '#ffffff'], 22, 9);
+            createExplosion(a.x, a.y, ['#ff5555', '#ffff55', '#ffffff'], 22, 8);
             pts += (a.points || 25);
           });
           paratroopers.forEach(function (p) {
-            createExplosion(p.x, p.y, ['#ff5555', '#ffff55'], 16, 9);
+            createExplosion(p.x, p.y, ['#ff5555', '#ffff55'], 16, 8);
             pts += (p.points || 25);
           });
           aircrafts = [];
@@ -1007,6 +1167,304 @@
           floatingTexts.push({ x: TURRET_X, y: TURRET_Y - 45, text: 'OVERDRIVE FEVER ACTIEF!', color: '#ff55ff', life: 75, vy: -0.6 });
         }
       }
+
+      // Permanente Highscore & Wereldwijde Top 10 Leaderboard opslag
+      let db = null;
+      let auth = null;
+      let currentUser = null;
+      const appId = typeof __app_id !== 'undefined' ? __app_id : 'paratrooper-arcade';
+      let highScoreDocRef = null;
+      let top10ColRef = null;
+      let playerName = '';
+      let worldTop10 = [];
+
+      function sanitizePlayerName(raw) {
+        return String(raw || '').trim().toUpperCase().replace(/[^A-Z0-9 _\-]/g, '').slice(0, 14);
+      }
+
+      try {
+        const savedName = localStorage.getItem('paratrooper_player_name') || '';
+        if (savedName) {
+          playerName = sanitizePlayerName(savedName);
+          playerNameInput.value = playerName;
+        }
+      } catch (e) {}
+
+      playerNameInput.addEventListener('input', function () {
+        nameErrorMsg.textContent = '';
+        playerName = sanitizePlayerName(playerNameInput.value);
+      });
+
+      playerNameInput.addEventListener('keydown', function (e) {
+        e.stopPropagation();
+        if (e.code === 'Enter') {
+          startGame();
+        }
+      });
+
+      function loadLocalTop10() {
+        try {
+          const raw = JSON.parse(localStorage.getItem('paratrooper_top10') || '[]');
+          if (Array.isArray(raw)) return raw;
+        } catch (e) {}
+        return [];
+      }
+
+      function saveLocalTop10(list) {
+        try {
+          localStorage.setItem('paratrooper_top10', JSON.stringify(list.slice(0, 10)));
+        } catch (e) {}
+      }
+
+      worldTop10 = loadLocalTop10();
+
+      function renderLeaderboard() {
+        lbTbody.innerHTML = '';
+        const list = worldTop10.slice(0, 10);
+        if (list.length === 0) {
+          const emptyRow = document.createElement('tr');
+          emptyRow.innerHTML = '<td colspan="4" style="text-align:center; color:#ffff55; padding:16px;">NOG GEEN SCORES — ZET HET EERSTE WERELDRECORD NEER!</td>';
+          lbTbody.appendChild(emptyRow);
+          return;
+        }
+        list.forEach(function (entry, idx) {
+          const tr = document.createElement('tr');
+          if (idx === 0) tr.classList.add('lb-row-top1');
+          else if (idx === 1) tr.classList.add('lb-row-top2');
+          else if (idx === 2) tr.classList.add('lb-row-top3');
+          if (playerName && entry.name === playerName) {
+            tr.classList.add('lb-row-me');
+          }
+
+          const rankTd = document.createElement('td');
+          rankTd.textContent = '#' + (idx + 1);
+
+          const nameTd = document.createElement('td');
+          nameTd.textContent = entry.name || 'ONBEKEND';
+
+          const waveTd = document.createElement('td');
+          waveTd.textContent = 'GOLF ' + (entry.wave || 1);
+
+          const scoreTd = document.createElement('td');
+          scoreTd.style.textAlign = 'right';
+          scoreTd.textContent = formatScore(Number(entry.score) || 0);
+
+          tr.appendChild(rankTd);
+          tr.appendChild(nameTd);
+          tr.appendChild(waveTd);
+          tr.appendChild(scoreTd);
+          lbTbody.appendChild(tr);
+        });
+      }
+
+      function updateLocalLeaderboard(name, pts, reachedWave) {
+        if (!name || pts <= 0) return;
+        const merged = worldTop10.slice();
+        merged.push({
+          name: name,
+          score: pts,
+          wave: reachedWave || 1,
+          updatedAt: Date.now()
+        });
+        merged.sort(function (a, b) {
+          return (Number(b.score) || 0) - (Number(a.score) || 0);
+        });
+        worldTop10 = merged.slice(0, 10);
+        saveLocalTop10(worldTop10);
+        if (worldTop10.length > 0 && worldTop10[0].score > highScore) {
+          highScore = Number(worldTop10[0].score) || highScore;
+          highScoreEl.textContent = formatScore(highScore);
+          saveFallbackHighScore(highScore);
+        }
+        renderLeaderboard();
+      }
+
+      async function submitScoreToWorldLeaderboard(name, pts, reachedWave) {
+        if (!name || pts <= 0) return;
+        updateLocalLeaderboard(name, pts, reachedWave);
+        if (!db || !currentUser || !top10ColRef) return;
+        try {
+          const entryId = currentUser.uid + '_' + Date.now();
+          const entryRef = doc(db, 'artifacts', appId, 'public', 'data', 'top10_scores', entryId);
+          await setDoc(entryRef, {
+            name: name,
+            score: pts,
+            wave: reachedWave || 1,
+            uid: currentUser.uid,
+            updatedAt: Date.now()
+          });
+        } catch (e) {
+          // Lokale top 10 blijft bewaard
+        }
+      }
+
+      function loadFallbackHighScore() {
+        let best = 0;
+        try {
+          const lsVal = parseInt(localStorage.getItem('paratrooper_hi') || '0', 10) || 0;
+          if (lsVal > best) best = lsVal;
+        } catch (e) {}
+        try {
+          if (window.name && window.name.startsWith('PT_HI:')) {
+            const wnVal = parseInt(window.name.split(':')[1] || '0', 10) || 0;
+            if (wnVal > best) best = wnVal;
+          }
+        } catch (e) {}
+        return best;
+      }
+
+      function saveFallbackHighScore(val) {
+        try {
+          localStorage.setItem('paratrooper_hi', String(val));
+        } catch (e) {}
+        try {
+          window.name = 'PT_HI:' + String(val);
+        } catch (e) {}
+      }
+
+      async function syncHighScoreToCloud(newHigh) {
+        if (!db || !currentUser || !highScoreDocRef) return;
+        try {
+          const snap = await getDoc(highScoreDocRef);
+          const remoteHi = snap.exists() ? (Number(snap.data().score) || 0) : 0;
+          if (newHigh > remoteHi) {
+            await setDoc(highScoreDocRef, {
+              score: newHigh,
+              updatedAt: Date.now(),
+              holder: currentUser.uid
+            }, { merge: true });
+          } else if (remoteHi > highScore) {
+            highScore = remoteHi;
+            saveFallbackHighScore(highScore);
+            highScoreEl.textContent = formatScore(highScore);
+          }
+        } catch (e) {
+          // Negeer netwerkfouten, lokale opslag blijft behouden
+        }
+      }
+
+      try {
+        highScore = loadFallbackHighScore();
+        coins = parseInt(localStorage.getItem('paratrooper_coins') || '0', 10) || 0;
+        const savedUpgrades = JSON.parse(localStorage.getItem('paratrooper_upgrades') || 'null');
+        if (savedUpgrades && typeof savedUpgrades === 'object') {
+          upgrades = Object.assign(upgrades, savedUpgrades);
+        }
+      } catch (e) {
+        highScore = loadFallbackHighScore();
+      }
+      highScoreEl.textContent = formatScore(highScore);
+
+      // Cloud-verbinding initialiseren voor gedeelde permanente highscore
+      try {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const app = initializeApp(firebaseConfig);
+          db = getFirestore(app);
+          auth = getAuth(app);
+
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+
+          currentUser = auth.currentUser;
+          onAuthStateChanged(auth, function (u) {
+            currentUser = u;
+          });
+
+          if (currentUser) {
+            highScoreDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'leaderboard', 'global_highscore');
+            top10ColRef = collection(db, 'artifacts', appId, 'public', 'data', 'top10_scores');
+
+            onSnapshot(top10ColRef, function (querySnap) {
+              const allScores = [];
+              querySnap.forEach(function (d) {
+                const data = d.data();
+                if (data && typeof data.score === 'number') {
+                  allScores.push({
+                    name: sanitizePlayerName(data.name || 'SPELER') || 'SPELER',
+                    score: Number(data.score) || 0,
+                    wave: Number(data.wave) || 1,
+                    updatedAt: Number(data.updatedAt) || 0
+                  });
+                }
+              });
+              if (allScores.length > 0) {
+                allScores.sort(function (a, b) {
+                  return b.score - a.score;
+                });
+                worldTop10 = allScores.slice(0, 10);
+                saveLocalTop10(worldTop10);
+                if (worldTop10[0].score > highScore) {
+                  highScore = worldTop10[0].score;
+                  saveFallbackHighScore(highScore);
+                  highScoreEl.textContent = formatScore(highScore);
+                }
+                renderLeaderboard();
+              }
+            }, function () {
+              // Negeer listener-fouten
+            });
+
+            onSnapshot(highScoreDocRef, function (snap) {
+              if (snap.exists()) {
+                const remoteHi = Number(snap.data().score) || 0;
+                if (remoteHi > highScore) {
+                  highScore = remoteHi;
+                  saveFallbackHighScore(highScore);
+                  highScoreEl.textContent = formatScore(highScore);
+                } else if (highScore > remoteHi) {
+                  syncHighScoreToCloud(highScore);
+                }
+              } else if (highScore > 0) {
+                syncHighScoreToCloud(highScore);
+              }
+            }, function () {
+              // Negeer listener-fouten
+            });
+          }
+        }
+      } catch (e) {
+        // Fallback naar lokale opslag als cloud niet beschikbaar is
+      }
+      renderLeaderboard();
+
+      let wasPausedBeforeLb = false;
+
+      function openLeaderboard() {
+        wasPausedBeforeLb = isPaused;
+        if (gameState === 'PLAYING') {
+          isPaused = true;
+        }
+        renderLeaderboard();
+        lbOverlay.classList.add('open');
+      }
+
+      function closeLeaderboard() {
+        lbOverlay.classList.remove('open');
+        if (gameState === 'PLAYING' && !wasPausedBeforeLb) {
+          isPaused = false;
+          pauseBtn.textContent = 'PAUZE';
+          pauseBtn.classList.remove('paused');
+        }
+      }
+
+      lbBtn.addEventListener('click', function () {
+        if (lbOverlay.classList.contains('open')) {
+          closeLeaderboard();
+        } else {
+          openLeaderboard();
+        }
+      });
+
+      menuLbBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        openLeaderboard();
+      });
+
+      lbCloseBtn.addEventListener('click', closeLeaderboard);
 
       document.querySelectorAll('.shop-tab-btn').forEach(function (tabBtn) {
         tabBtn.addEventListener('click', function () {
@@ -1237,6 +1695,9 @@
       });
 
       window.addEventListener('keydown', function (e) {
+        if (document.activeElement === playerNameInput) {
+          return;
+        }
         if (e.key && e.key.length === 1) {
           secretBuffer = (secretBuffer + e.key.toLowerCase()).slice(-8);
           if (secretBuffer.endsWith('admin')) {
@@ -1244,6 +1705,10 @@
             toggleSecretAdmin();
             return;
           }
+        }
+        if (lbOverlay.classList.contains('open')) {
+          if (e.code === 'Escape') closeLeaderboard();
+          return;
         }
         if (e.code === 'KeyB') {
           if (shopOverlay.classList.contains('open')) {
@@ -1373,11 +1838,8 @@
         if (score > highScore) {
           highScore = score;
           highScoreEl.textContent = formatScore(highScore);
-          try {
-            localStorage.setItem('paratrooper_hi', String(highScore));
-          } catch (e) {
-            // Negeer opslagfouten
-          }
+          saveFallbackHighScore(highScore);
+          syncHighScoreToCloud(highScore);
         }
 
         const newWave = Math.max(1, Math.floor(score / 350) + 1);
@@ -1705,10 +2167,11 @@
           gameState = 'GAMEOVER';
           playSound('gameover');
           createExplosion(TURRET_X, TURRET_Y, ['#ff5555', '#ffff55', '#ffffff', '#ff55ff'], 55, 14);
+          submitScoreToWorldLeaderboard(playerName, score, wave);
 
           setTimeout(function () {
             overlayTitle.textContent = 'GAME OVER';
-            overlaySubtitle.textContent = 'EINDSCORE: ' + score + ' PT (GOLF ' + wave + ' | MAX COMBO: ' + bestCombo + 'x)';
+            overlaySubtitle.textContent = playerName + ' — EINDSCORE: ' + score + ' PT (GOLF ' + wave + ')';
             if (score < 0) {
               overlaySubtitle.classList.add('negative');
             } else {
@@ -1721,6 +2184,20 @@
       }
 
       function startGame() {
+        const cleanedName = sanitizePlayerName(playerNameInput.value);
+        if (!cleanedName || cleanedName.length < 2) {
+          overlay.classList.remove('hidden');
+          nameErrorMsg.textContent = 'VUL EERST EEN NAAM IN (MIN. 2 TEKENS)!';
+          playerNameInput.focus();
+          return;
+        }
+        playerName = cleanedName;
+        playerNameInput.value = playerName;
+        nameErrorMsg.textContent = '';
+        try {
+          localStorage.setItem('paratrooper_player_name', playerName);
+        } catch (e) {}
+
         initAudio();
         score = 0;
         wave = 1;
