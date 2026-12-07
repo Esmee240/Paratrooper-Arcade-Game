@@ -1097,19 +1097,19 @@
       function saveProgress() {
         try {
           localStorage.setItem('paratrooper_coins', String(coins));
-          localStorage.setItem('paratrooper_upgrades', JSON.stringify(upgrades));
+          localStorage.removeItem('paratrooper_upgrades');
         } catch (e) {}
       }
 
       function updateCoinsUI() {
-        coinsEl.textContent = coins;
-        shopCoinsVal.textContent = coins;
-        legendMaxLandedEl.textContent = getMaxLandedLimit();
+        if (coinsEl) coinsEl.textContent = String(coins);
+        if (shopCoinsVal) shopCoinsVal.textContent = String(coins);
+        if (legendMaxLandedEl) legendMaxLandedEl.textContent = String(getMaxLandedLimit());
       }
 
       function addCoins(amount, x, y) {
-        const bonusMult = 1 + (upgrades.coinGreed || 0) * 0.25;
-        const gained = Math.max(1, Math.round(amount * bonusMult));
+        const greedMult = 1 + (upgrades.coinGreed || 0) * 0.25;
+        const gained = Math.max(1, Math.round(amount * greedMult));
         coins += gained;
         updateCoinsUI();
         saveProgress();
@@ -1118,10 +1118,32 @@
             x: x,
             y: y + 14,
             text: '+' + gained + ' COINS',
-            color: '#55ff55',
+            color: '#ffff55',
             life: 44,
             vy: -0.65
           });
+        }
+      }
+
+      function resetAllUpgrades() {
+        upgrades = {
+          fireRate: 0,
+          bulletSpeed: 0,
+          multiBarrel: 0,
+          piercingRounds: 0,
+          heavyCaliber: 0,
+          freeAmmo: 0,
+          bunkerArmor: 0,
+          teslaDefense: 0,
+          comboSaver: 0,
+          coinGreed: 0
+        };
+        try {
+          localStorage.removeItem('paratrooper_upgrades');
+        } catch (e) {}
+        updateCoinsUI();
+        if (typeof shopOverlay !== 'undefined' && shopOverlay.classList.contains('open')) {
+          renderShop();
         }
       }
 
@@ -1342,10 +1364,7 @@
       try {
         highScore = loadFallbackHighScore();
         coins = parseInt(localStorage.getItem('paratrooper_coins') || '0', 10) || 0;
-        const savedUpgrades = JSON.parse(localStorage.getItem('paratrooper_upgrades') || 'null');
-        if (savedUpgrades && typeof savedUpgrades === 'object') {
-          upgrades = Object.assign(upgrades, savedUpgrades);
-        }
+        localStorage.removeItem('paratrooper_upgrades');
       } catch (e) {
         highScore = loadFallbackHighScore();
       }
@@ -2157,20 +2176,7 @@
       }
 
       function resetUpgradesOnDeath() {
-        upgrades = {
-          fireRate: 0,
-          bulletSpeed: 0,
-          multiBarrel: 0,
-          piercingRounds: 0,
-          heavyCaliber: 0,
-          freeAmmo: 0,
-          bunkerArmor: 0,
-          teslaDefense: 0,
-          comboSaver: 0,
-          coinGreed: 0
-        };
-        saveProgress();
-        updateCoinsUI();
+        resetAllUpgrades();
       }
 
       function checkGroundAssault() {
@@ -2214,6 +2220,7 @@
         } catch (e) {}
 
         initAudio();
+        resetAllUpgrades();
         score = 0;
         wave = 1;
         rainbowBossSpawnedForWave = 0;
