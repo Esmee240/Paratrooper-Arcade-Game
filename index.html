@@ -795,12 +795,8 @@
     </aside>
   </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-    (async function () {
+  <script>
+    (function () {
       const canvas = document.getElementById('gameCanvas');
       const ctx = canvas.getContext('2d');
 
@@ -1177,7 +1173,7 @@
       let top10ColRef = null;
       let playerName = '';
       let worldTop10 = [];
-
+      let firestoreMod = null;
       function sanitizePlayerName(raw) {
         return String(raw || '').trim().toUpperCase().replace(/[^A-Z0-9 _\-]/g, '').slice(0, 14);
       }
@@ -1282,11 +1278,11 @@
       async function submitScoreToWorldLeaderboard(name, pts, reachedWave) {
         if (!name || pts <= 0) return;
         updateLocalLeaderboard(name, pts, reachedWave);
-        if (!db || !currentUser || !top10ColRef) return;
+        if (!db || !currentUser || !top10ColRef || !firestoreMod) return;
         try {
           const entryId = currentUser.uid + '_' + Date.now();
-          const entryRef = doc(db, 'artifacts', appId, 'public', 'data', 'top10_scores', entryId);
-          await setDoc(entryRef, {
+          const entryRef = firestoreMod.doc(db, 'artifacts', appId, 'public', 'data', 'top10_scores', entryId);
+          await firestoreMod.setDoc(entryRef, {
             name: name,
             score: pts,
             wave: reachedWave || 1,
@@ -1323,12 +1319,12 @@
       }
 
       async function syncHighScoreToCloud(newHigh) {
-        if (!db || !currentUser || !highScoreDocRef) return;
+        if (!db || !currentUser || !highScoreDocRef || !firestoreMod) return;
         try {
-          const snap = await getDoc(highScoreDocRef);
+          const snap = await firestoreMod.getDoc(highScoreDocRef);
           const remoteHi = snap.exists() ? (Number(snap.data().score) || 0) : 0;
           if (newHigh > remoteHi) {
-            await setDoc(highScoreDocRef, {
+            await firestoreMod.setDoc(highScoreDocRef, {
               score: newHigh,
               updatedAt: Date.now(),
               holder: currentUser.uid
@@ -1355,30 +1351,35 @@
       }
       highScoreEl.textContent = formatScore(highScore);
 
-      // Cloud-verbinding initialiseren voor gedeelde permanente highscore
-      try {
-        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+      // Cloud-verbinding op de achtergrond initialiseren zonder het spel te blokkeren
+      (async function initCloudLeaderboard() {
+        try {
+          if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+          const appMod = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js");
+          const authMod = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js");
+          firestoreMod = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
+
           const firebaseConfig = JSON.parse(__firebase_config);
-          const app = initializeApp(firebaseConfig);
-          db = getFirestore(app);
-          auth = getAuth(app);
+          const app = appMod.initializeApp(firebaseConfig);
+          db = firestoreMod.getFirestore(app);
+          auth = authMod.getAuth(app);
 
           if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-            await signInWithCustomToken(auth, __initial_auth_token);
+            await authMod.signInWithCustomToken(auth, __initial_auth_token);
           } else {
-            await signInAnonymously(auth);
+            await authMod.signInAnonymously(auth);
           }
 
           currentUser = auth.currentUser;
-          onAuthStateChanged(auth, function (u) {
+          authMod.onAuthStateChanged(auth, function (u) {
             currentUser = u;
           });
 
           if (currentUser) {
-            highScoreDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'leaderboard', 'global_highscore');
-            top10ColRef = collection(db, 'artifacts', appId, 'public', 'data', 'top10_scores');
+            highScoreDocRef = firestoreMod.doc(db, 'artifacts', appId, 'public', 'data', 'leaderboard', 'global_highscore');
+            top10ColRef = firestoreMod.collection(db, 'artifacts', appId, 'public', 'data', 'top10_scores');
 
-            onSnapshot(top10ColRef, function (querySnap) {
+            firestoreMod.onSnapshot(top10ColRef, function (querySnap) {
               const allScores = [];
               querySnap.forEach(function (d) {
                 const data = d.data();
@@ -1404,11 +1405,9 @@
                 }
                 renderLeaderboard();
               }
-            }, function () {
-              // Negeer listener-fouten
-            });
+            }, function () {});
 
-            onSnapshot(highScoreDocRef, function (snap) {
+            firestoreMod.onSnapshot(highScoreDocRef, function (snap) {
               if (snap.exists()) {
                 const remoteHi = Number(snap.data().score) || 0;
                 if (remoteHi > highScore) {
@@ -1421,14 +1420,12 @@
               } else if (highScore > 0) {
                 syncHighScoreToCloud(highScore);
               }
-            }, function () {
-              // Negeer listener-fouten
-            });
+            }, function () {});
           }
+        } catch (e) {
+          // Fallback naar lokale opslag als cloud niet beschikbaar is
         }
-      } catch (e) {
-        // Fallback naar lokale opslag als cloud niet beschikbaar is
-      }
+      })();
       renderLeaderboard();
 
       let wasPausedBeforeLb = false;
