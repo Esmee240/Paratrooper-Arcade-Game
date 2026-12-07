@@ -2159,6 +2159,23 @@
         });
       }
 
+      function resetUpgradesOnDeath() {
+        upgrades = {
+          fireRate: 0,
+          bulletSpeed: 0,
+          multiBarrel: 0,
+          piercingRounds: 0,
+          heavyCaliber: 0,
+          freeAmmo: 0,
+          bunkerArmor: 0,
+          teslaDefense: 0,
+          comboSaver: 0,
+          coinGreed: 0
+        };
+        saveProgress();
+        updateCoinsUI();
+      }
+
       function checkGroundAssault() {
         if (adminCheats.godMode || !turret.alive) return;
         const maxLanded = getMaxLandedLimit();
@@ -2168,10 +2185,11 @@
           playSound('gameover');
           createExplosion(TURRET_X, TURRET_Y, ['#ff5555', '#ffff55', '#ffffff', '#ff55ff'], 55, 14);
           submitScoreToWorldLeaderboard(playerName, score, wave);
+          resetUpgradesOnDeath();
 
           setTimeout(function () {
             overlayTitle.textContent = 'GAME OVER';
-            overlaySubtitle.textContent = playerName + ' — EINDSCORE: ' + score + ' PT (GOLF ' + wave + ')';
+            overlaySubtitle.textContent = playerName + ' — EINDSCORE: ' + score + ' PT (GOLF ' + wave + ') | UPGRADES GERESET!';
             if (score < 0) {
               overlaySubtitle.classList.add('negative');
             } else {
