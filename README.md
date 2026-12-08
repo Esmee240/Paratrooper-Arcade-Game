@@ -15,5 +15,5 @@
 
 ## Code en demo
 - [Broncode](https://github.com/TEAM/REPO)
-- [Open de demo](https://JULLIE-DEMO)
+- [Open de demo](https://esmee240.github.io/Paratrooper-Arcade-Game/)
 
