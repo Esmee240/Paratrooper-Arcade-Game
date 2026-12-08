@@ -14,6 +14,6 @@
 2. [Wat doe je en wat zie je daarna?]
 
 ## Code en demo
-- [Broncode](https://github.com/TEAM/REPO)
+- [Broncode](https://github.com/Esmee240/Paratrooper-Arcade-Game/blob/main/index.html)
 - [Open de demo](https://esmee240.github.io/Paratrooper-Arcade-Game/)
 
