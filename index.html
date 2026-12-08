@@ -1126,6 +1126,7 @@
       }
 
       function resetAllUpgrades() {
+        coins = 0;
         upgrades = {
           fireRate: 0,
           bulletSpeed: 0,
@@ -1139,6 +1140,7 @@
           coinGreed: 0
         };
         try {
+          localStorage.removeItem('paratrooper_coins');
           localStorage.removeItem('paratrooper_upgrades');
         } catch (e) {}
         updateCoinsUI();
@@ -1363,7 +1365,8 @@
 
       try {
         highScore = loadFallbackHighScore();
-        coins = parseInt(localStorage.getItem('paratrooper_coins') || '0', 10) || 0;
+        coins = 0;
+        localStorage.removeItem('paratrooper_coins');
         localStorage.removeItem('paratrooper_upgrades');
       } catch (e) {
         highScore = loadFallbackHighScore();
@@ -2177,23 +2180,41 @@
 
       function resetUpgradesOnDeath() {
         resetAllUpgrades();
+        score = 0;
+        wave = 1;
+        rainbowBossSpawnedForWave = 0;
+        comboCount = 0;
+        comboTimer = 0;
+        bestCombo = 0;
+        activePowerUp = { type: null, timer: 0 };
+        bullets = [];
+        aircrafts = [];
+        paratroopers = [];
+        landedLeft = [];
+        landedRight = [];
+        powerUpCrates = [];
+        updateScoreUI();
+        updateComboUI();
+        waveEl.textContent = '1';
       }
 
       function checkGroundAssault() {
         if (adminCheats.godMode || !turret.alive) return;
         const maxLanded = getMaxLandedLimit();
         if (landedLeft.length >= maxLanded || landedRight.length >= maxLanded) {
+          const finalRunScore = score;
+          const finalRunWave = wave;
           turret.alive = false;
           gameState = 'GAMEOVER';
           playSound('gameover');
           createExplosion(TURRET_X, TURRET_Y, ['#ff5555', '#ffff55', '#ffffff', '#ff55ff'], 55, 14);
-          submitScoreToWorldLeaderboard(playerName, score, wave);
+          submitScoreToWorldLeaderboard(playerName, finalRunScore, finalRunWave);
           resetUpgradesOnDeath();
 
           setTimeout(function () {
             overlayTitle.textContent = 'GAME OVER';
-            overlaySubtitle.textContent = playerName + ' — EINDSCORE: ' + score + ' PT (GOLF ' + wave + ') | UPGRADES GERESET!';
-            if (score < 0) {
+            overlaySubtitle.textContent = playerName + ' — EINDSCORE: ' + finalRunScore + ' PT (GOLF ' + finalRunWave + ') | SPEL GERESET!';
+            if (finalRunScore < 0) {
               overlaySubtitle.classList.add('negative');
             } else {
               overlaySubtitle.classList.remove('negative');
